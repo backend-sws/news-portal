@@ -19,6 +19,7 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
     }
 
     body {
@@ -26,6 +27,8 @@
         color: #121212;
         background-color: #ffffff;
         line-height: 1.55;
+        overflow-x: clip;
+        max-width: 100%;
     }
 
     html.dark body {

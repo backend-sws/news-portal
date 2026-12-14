@@ -9,14 +9,14 @@
 
     $textClass = match ($size) {
         'sm' => 'text-base sm:text-lg',
-        'lg' => 'text-xl sm:text-2xl',
-        default => 'text-lg sm:text-xl',
+        'lg' => 'text-[17px] sm:text-2xl',
+        default => 'text-base sm:text-xl',
     };
 
     $imgClass = match ($size) {
         'sm' => 'h-8 w-8',
-        'lg' => 'h-10 w-10 sm:h-12 sm:w-12',
-        default => 'h-9 w-9 sm:h-10 sm:w-10',
+        'lg' => 'h-8 w-8 sm:h-12 sm:w-12',
+        default => 'h-8 w-8 sm:h-10 sm:w-10',
     };
 @endphp
 

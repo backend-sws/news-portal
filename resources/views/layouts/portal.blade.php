@@ -30,15 +30,15 @@
 
     <!-- Tier 1: Top Utility Bar (Live Weather + Real-Time Clock) -->
     <div class="bg-white dark:bg-[#121212] border-b hairline-border text-xs text-[#666666] dark:text-slate-400">
-        <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                <span class="inline-flex items-center gap-1.5 font-semibold text-[#121212] dark:text-slate-200 whitespace-nowrap" title="Live Weather via Open-Meteo">
+        <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-4 min-w-0 flex-1 overflow-hidden">
+                <span class="inline-flex items-center gap-1 sm:gap-1.5 font-semibold text-[#121212] dark:text-slate-200 whitespace-nowrap shrink-0 text-[11px] sm:text-xs" title="Live Weather via Open-Meteo">
                     <span>{{ $weather['icon'] ?? '☀' }}</span>
                     <span>{{ $weather['city'] ?? 'पटना' }} {{ $weather['temperature'] ?? '24°C' }}</span>
                     <span class="hidden sm:inline text-slate-400">({{ $weather['condition'] ?? 'Clear' }})</span>
                 </span>
-                <span class="text-slate-300 dark:text-slate-700">|</span>
-                <span id="live-portal-clock" class="font-medium text-[#121212] dark:text-slate-200 whitespace-nowrap">
+                <span class="text-slate-300 dark:text-slate-700 shrink-0">|</span>
+                <span id="live-portal-clock" class="font-medium text-[#121212] dark:text-slate-200 truncate text-[11px] sm:text-xs">
                     {{ now()->format('D, d M Y • h:i:s A') }}
                 </span>
                 <span class="hidden xl:inline text-slate-300 dark:text-slate-700">|</span>
@@ -52,16 +52,16 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0 text-[11px] sm:text-xs">
                 @auth
-                    <a href="{{ route('panel.dashboard') }}" class="font-semibold text-[#ce0f2e] hover:underline">
-                        Newsroom Desk ({{ auth()->user()->role->label() }})
+                    <a href="{{ route('panel.dashboard') }}" class="font-semibold text-[#ce0f2e] hover:underline whitespace-nowrap">
+                        <span class="hidden sm:inline">Newsroom </span>Desk<span class="hidden md:inline"> ({{ auth()->user()->role->label() }})</span>
                     </a>
                 @else
-                    <a href="{{ route('auth.apply') }}" class="hidden sm:inline font-semibold hover:text-[#ce0f2e] transition">
+                    <a href="{{ route('auth.apply') }}" class="hidden sm:inline font-semibold hover:text-[#ce0f2e] transition whitespace-nowrap">
                         रिपोर्टर बनें
                     </a>
-                    <a href="{{ route('auth.login') }}" class="font-semibold text-[#121212] dark:text-slate-200 hover:text-[#ce0f2e] transition">
+                    <a href="{{ route('auth.login') }}" class="font-semibold text-[#121212] dark:text-slate-200 hover:text-[#ce0f2e] transition whitespace-nowrap">
                         My Account
                     </a>
                 @endauth
@@ -78,16 +78,16 @@
     <!-- Tier 2 & 3 Sticky Header -->
     <header class="sticky top-0 z-40 bg-white dark:bg-[#121212] shadow-xs">
         <div class="border-b hairline-border">
-            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 shrink-0">
+            <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
                     <button type="button" onclick="document.getElementById('mobile-nav-drawer').classList.remove('hidden')"
-                            class="lg:hidden p-2 border hairline-border text-[#121212] dark:text-white cursor-pointer" aria-label="Menu">
+                            class="lg:hidden p-2 border hairline-border text-[#121212] dark:text-white cursor-pointer shrink-0" aria-label="Menu">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
 
-                    <a href="{{ route('home') }}" class="flex items-center">
+                    <a href="{{ route('home') }}" class="flex items-center min-w-0">
                         <x-brand-logo :settings="$siteSettings" size="lg" />
                     </a>
                 </div>
@@ -108,16 +108,16 @@
                     </button>
                 </form>
 
-                <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                     <button type="button" onclick="openSearchModal()" title="Quick Search"
-                            class="p-2.5 border hairline-border text-[#121212] dark:text-white hover:border-[#ce0f2e] hover:text-[#ce0f2e] transition cursor-pointer">
+                            class="p-2 sm:p-2.5 border hairline-border text-[#121212] dark:text-white hover:border-[#ce0f2e] hover:text-[#ce0f2e] transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </button>
 
                     <button type="button" onclick="document.getElementById('live-tv-modal')?.classList.remove('hidden')"
-                            class="inline-flex items-center gap-2 bg-[#ce0f2e] hover:bg-[#a50c25] text-white px-4 py-2.5 text-xs sm:text-sm font-bold tracking-wide transition cursor-pointer">
+                            class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#ce0f2e] hover:bg-[#a50c25] text-white px-2.5 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-sm font-bold tracking-wide transition cursor-pointer whitespace-nowrap">
                         <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
                         <span>LIVE TV</span>
                     </button>
@@ -126,8 +126,8 @@
         </div>
 
         <nav class="bg-[#ce0f2e] text-[#fae7ea]">
-            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar h-full">
+            <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar h-full min-w-0 flex-1">
                     <a href="{{ route('home') }}"
                        class="px-4 h-full inline-flex items-center text-sm font-bold whitespace-nowrap transition {{ request()->routeIs('home') ? 'bg-black/20 text-white' : 'hover:bg-black/10 hover:text-white' }}">
                         होम
@@ -152,7 +152,7 @@
                 <span class="shrink-0 bg-[#ce0f2e] text-white text-[11px] font-bold px-2.5 py-0.5 mr-4 tracking-wider uppercase">
                     BREAKING
                 </span>
-                <div class="overflow-hidden flex-1 relative">
+                <div class="overflow-hidden flex-1 min-w-0 relative">
                     <div class="animate-ticker gap-10 text-xs font-medium">
                         @foreach($breakingTicker as $tickerItem)
                             <a href="{{ route('portal.article', $tickerItem->slug) }}" class="hover:text-amber-300 whitespace-nowrap flex items-center gap-2">

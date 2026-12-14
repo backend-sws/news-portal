@@ -103,7 +103,7 @@
         <!-- 3. Trending + Live Poll + Bihar/Jharkhand Tabbed News Strip -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-6 border-t hairline-border">
             <!-- Left 8 cols: State Tabs (Bihar / Jharkhand) -->
-            <div class="lg:col-span-8">
+            <div class="lg:col-span-8 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b hairline-border">
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 bg-[#ce0f2e]"></span>
@@ -165,7 +165,7 @@
             </div>
 
             <!-- Right 4 cols: Trending Now + Live Poll -->
-            <aside class="lg:col-span-4 space-y-6">
+            <aside class="lg:col-span-4 space-y-6 min-w-0">
                 <div class="border hairline-border p-5 bg-[#f7f7f7] dark:bg-[#191919]">
                     <div class="flex items-center justify-between pb-3 mb-4 border-b hairline-border">
                         <div class="flex items-center gap-2">
@@ -320,7 +320,7 @@
                 </div>
 
                 <!-- Auto-Sliding Horizontal Video Track -->
-                <div id="yt-video-track" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2">
+                <div id="yt-video-track" class="w-full max-w-full flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2">
                     @foreach($carouselVideos as $video)
                         <article data-yt-card data-channel-slot="{{ $video['channel_slot'] }}"
                                  class="w-[82%] sm:w-[46%] lg:w-[23.8%] shrink-0 snap-start group">
