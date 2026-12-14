@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Traits;
 
+use App\Services\HindiSearchService;
 use Illuminate\Database\Eloquent\Builder;
 
 trait Filterable
@@ -15,10 +16,22 @@ trait Filterable
     {
         return $query
             ->when($filters['search'] ?? null, function (Builder $query, string $search): void {
-                $query->where(function (Builder $subQuery) use ($search): void {
-                    $subQuery->where('title', 'like', "%{$search}%")
-                        ->orWhere('excerpt', 'like', "%{$search}%")
-                        ->orWhere('district', 'like', "%{$search}%");
+                $terms = HindiSearchService::expandTerms($search);
+
+                $query->where(function (Builder $subQuery) use ($terms): void {
+                    foreach ($terms as $term) {
+                        $subQuery->orWhere('title', 'like', "%{$term}%")
+                            ->orWhere('excerpt', 'like', "%{$term}%")
+                            ->orWhere('content', 'like', "%{$term}%")
+                            ->orWhere('district', 'like', "%{$term}%")
+                            ->orWhereHas('category', function (Builder $catQuery) use ($term): void {
+                                $catQuery->where('name', 'like', "%{$term}%")
+                                    ->orWhere('name_en', 'like', "%{$term}%");
+                            })
+                            ->orWhereHas('tags', function (Builder $tagQuery) use ($term): void {
+                                $tagQuery->where('name', 'like', "%{$term}%");
+                            });
+                    }
                 });
             })
             ->when($filters['category'] ?? null, function (Builder $query, string $category): void {

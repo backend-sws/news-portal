@@ -1,4 +1,5 @@
 import './bootstrap';
+import { initHindiTransliteration } from './hindi-transliterate';
 
 const previewUrls = new WeakMap();
 
@@ -235,8 +236,13 @@ window.resetMediaPreview = (selectorOrEl) => {
     }
 };
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMediaPreviews);
-} else {
+function initAll() {
     initMediaPreviews();
+    initHindiTransliteration();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+} else {
+    initAll();
 }

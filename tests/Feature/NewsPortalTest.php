@@ -78,6 +78,17 @@ class NewsPortalTest extends TestCase
             ->assertSee('बेगूसराय')
             ->assertSee('हज़ारीबाग');
 
+        // English & Hinglish queries match Hindi news articles
+        $this->get('/search?q=patna+metro')
+            ->assertOk()
+            ->assertSee('पटना मेट्रो');
+        $this->get('/search?q=cricket')
+            ->assertOk()
+            ->assertSee('क्रिकेट');
+        $this->get('/search?q=padtal')
+            ->assertOk()
+            ->assertSee('पड़ताल');
+
         $this->get('/login')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('LIVE TV')->assertSee('Sign In to Your Account');
         $this->get('/apply-author')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('Apply as Author / Reporter');
 

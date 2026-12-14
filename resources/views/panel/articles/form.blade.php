@@ -27,9 +27,28 @@
         @if($article->exists) @method('PUT') @endif
 
         <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <!-- Hinglish to Hindi Live Typing Bar -->
+            <div class="bg-[#f7f7f7] border hairline-border p-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="hindi-typing-toggle" data-enabled="1"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold border border-emerald-600 bg-emerald-50 text-emerald-800 cursor-pointer transition">
+                        <span>अ/A हिंदी टाइपिंग (Hinglish → हिंदी):</span>
+                        <span data-state class="font-extrabold">ON</span>
+                    </button>
+                    <span class="text-[11px] text-[#666666]">
+                        English me type karke <strong>Space</strong> dabayein (jaise: <code>patna me aaj</code> → <code>पटना में आज</code>) • Toggle: <code>Ctrl+M</code>
+                    </span>
+                </div>
+                <div id="hindi-suggestions-bar" class="hidden w-full pt-2 border-t hairline-border flex flex-wrap items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Suggestions:</span>
+                    <div id="hindi-suggestions-list" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+            </div>
+
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">Headline (शीर्षक) *</label>
                 <input type="text" name="title" value="{{ old('title', $article->title) }}" required
+                       data-hindi-translit
                        placeholder="प्रमुख और स्पष्ट समाचार शीर्षक लिखें..."
                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base font-semibold focus:border-[#C8102E] focus:outline-none">
             </div>
@@ -37,6 +56,7 @@
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">Short Summary / Excerpt (संक्षिप्त विवरण)</label>
                 <textarea name="excerpt" rows="2" placeholder="2-3 पंक्तियों में खबर का सारांश..."
+                          data-hindi-translit
                           class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#C8102E] focus:outline-none">{{ old('excerpt', $article->excerpt) }}</textarea>
             </div>
 
@@ -55,6 +75,7 @@
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1">Tags (comma separated)</label>
                     <input type="text" name="tags" value="{{ old('tags', $article->tags->pluck('name')->implode(', ')) }}" placeholder="बिहार, पटना, राजनीति"
+                           data-hindi-translit
                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                 </div>
             </div>
@@ -263,6 +284,10 @@
     ClassicEditor.create(document.querySelector('#news-editor'), {
         extraPlugins: [LaravelUploadAdapterPlugin],
         toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'uploadImage', 'insertTable', '|', 'undo', 'redo']
+    }).then(editor => {
+        if (window.attachCkEditorHindiTyping) {
+            window.attachCkEditorHindiTyping(editor);
+        }
     }).catch(error => console.error(error));
 </script>
 @endpush
