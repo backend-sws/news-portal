@@ -11,6 +11,7 @@ use App\Models\PollOption;
 use App\Models\User;
 use App\Services\ArticleService;
 use App\Services\NewsFeedService;
+use App\Services\YouTubeFeedService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,11 +22,15 @@ class HomeController extends Controller
     public function __construct(
         private readonly NewsFeedService $newsFeedService,
         private readonly ArticleService $articleService,
+        private readonly YouTubeFeedService $youtubeFeedService,
     ) {}
 
     public function index(): View
     {
-        return view('portal.home', $this->newsFeedService->getHomepageData());
+        return view('portal.home', array_merge(
+            $this->newsFeedService->getHomepageData(),
+            ['youtubeVideos' => $this->youtubeFeedService->getLatestVideos(24)]
+        ));
     }
 
     public function category(string $slug): View

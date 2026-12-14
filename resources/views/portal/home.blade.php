@@ -216,8 +216,125 @@
                 <x-ad-slot :ad="$portalAds['sidebar_bottom'] ?? null" size="tall_sidebar" hint="300×360 Sidebar Tall" />
             </aside>
         </section>
+    </div>
 
-        <!-- 4. Demo-Seven 7:5 Asymmetric Category Blocks (Top 3 Categories) -->
+    <!-- 4. Full-Bleed Dark #191919 "Watch Now" Dual-Channel YouTube Carousel (Moved Up!) -->
+    @php
+        $carouselVideos = ! empty($youtubeVideos)
+            ? $youtubeVideos
+            : $videoStories->map(function ($v): array {
+                $embed = $v->embed_video_url ?? '';
+                preg_match('#embed/([A-Za-z0-9_-]{6,})#', (string) $embed, $m);
+                $vidId = $m[1] ?? '';
+                $ytThumb = $vidId !== '' ? "https://i.ytimg.com/vi/{$vidId}/hqdefault.jpg" : $v->image_url;
+
+                return [
+                    'video_id' => $vidId,
+                    'title' => $v->title,
+                    'channel_name' => 'Bharat Live',
+                    'channel_slot' => 1,
+                    'thumbnail' => $ytThumb,
+                    'watch_url' => $vidId !== '' ? "https://www.youtube.com/watch?v={$vidId}" : route('portal.article', $v->slug).'#video-player',
+                    'embed_url' => $embed,
+                    'published_human' => $v->published_at?->diffForHumans() ?? 'Latest',
+                ];
+            })->values()->all();
+
+        $ch1Label = collect($carouselVideos)->firstWhere('channel_slot', 1)['channel_name'] ?? 'Channel 1';
+        $ch2Label = collect($carouselVideos)->firstWhere('channel_slot', 2)['channel_name'] ?? 'Channel 2';
+    @endphp
+
+    @if(count($carouselVideos) > 0)
+        <section id="yt-carousel-section" class="bg-[#191919] text-white py-12 my-6">
+            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-3 border-b border-white/15">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 bg-[#ce0f2e]"></span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Watch Now • YouTube Latest Videos</h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 mr-2 text-[11px] font-bold">
+                            <button type="button" onclick="filterYtChannel('all', this)"
+                                    class="yt-filter-btn px-2.5 py-1 border border-[#ce0f2e] bg-[#ce0f2e] text-white cursor-pointer transition">
+                                All Channels
+                            </button>
+                            <button type="button" onclick="filterYtChannel('1', this)"
+                                    class="yt-filter-btn px-2.5 py-1 border border-white/20 bg-white/5 text-white/80 hover:border-white cursor-pointer transition">
+                                {{ $ch1Label }}
+                            </button>
+                            <button type="button" onclick="filterYtChannel('2', this)"
+                                    class="yt-filter-btn px-2.5 py-1 border border-white/20 bg-white/5 text-white/80 hover:border-white cursor-pointer transition">
+                                {{ $ch2Label }}
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="slideYtCarousel(-1)" aria-label="Previous videos"
+                                class="w-9 h-9 border border-white/20 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center font-bold cursor-pointer transition">
+                            ‹
+                        </button>
+                        <button type="button" onclick="slideYtCarousel(1)" aria-label="Next videos"
+                                class="w-9 h-9 border border-white/20 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center font-bold cursor-pointer transition">
+                            ›
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inline Video Player (opens on click) -->
+                <div id="yt-inline-player-wrap" class="hidden mb-6 bg-black border border-white/15">
+                    <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-[#ce0f2e] animate-pulse shrink-0"></span>
+                            <span id="yt-inline-title" class="font-bold text-white truncate"></span>
+                        </div>
+                        <button type="button" onclick="closeYtInlinePlayer()" class="px-2.5 py-1 bg-white/10 hover:bg-[#ce0f2e] text-white font-bold cursor-pointer shrink-0">
+                            ✕ Close
+                        </button>
+                    </div>
+                    <div class="aspect-video max-h-[460px] w-full bg-black">
+                        <iframe id="yt-inline-iframe" src="" title="YouTube Video Player" class="w-full h-full"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Auto-Sliding Horizontal Video Track -->
+                <div id="yt-video-track" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2">
+                    @foreach($carouselVideos as $video)
+                        <article data-yt-card data-channel-slot="{{ $video['channel_slot'] }}"
+                                 class="w-[82%] sm:w-[46%] lg:w-[23.8%] shrink-0 snap-start group">
+                            <button type="button"
+                                    onclick='playYtInline(@json($video['embed_url']), @json($video['title']), @json($video['watch_url']))'
+                                    class="relative block w-full aspect-video overflow-hidden bg-black mb-3 text-left cursor-pointer border border-white/10">
+                                <img src="{{ $video['thumbnail'] }}" alt="{{ $video['title'] }}" loading="lazy"
+                                     class="w-full h-full object-cover opacity-90 group-hover:scale-[1.04] transition-transform duration-300">
+                                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ (int) $video['channel_slot'] === 2 ? 'bg-amber-400 text-[#121212]' : 'bg-[#ce0f2e] text-white' }}">
+                                    {{ $video['channel_name'] }}
+                                </span>
+                                <span class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white text-[#121212] flex items-center justify-center shadow-lg text-xs font-bold group-hover:bg-[#ce0f2e] group-hover:text-white transition">
+                                    ▶
+                                </span>
+                            </button>
+                            <div class="flex items-center justify-between text-xs text-white/60 mb-1.5">
+                                <span>{{ $video['published_human'] }}</span>
+                                <a href="{{ $video['watch_url'] }}" target="_blank" rel="noopener" class="text-amber-400 hover:underline font-semibold">YouTube ↗</a>
+                            </div>
+                            <button type="button"
+                                    onclick='playYtInline(@json($video['embed_url']), @json($video['title']), @json($video['watch_url']))'
+                                    class="text-left w-full cursor-pointer">
+                                <h3 class="text-base font-semibold leading-snug text-white group-hover:text-amber-300 transition line-clamp-2">
+                                    {{ $video['title'] }}
+                                </h3>
+                            </button>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 5. Demo-Seven 7:5 Asymmetric Category Blocks (Top 3 Categories) -->
         @foreach($categorySections->take(3) as $section)
             @if($section->publishedArticles->isNotEmpty())
                 <section class="py-8 border-t hairline-border">
@@ -335,47 +452,6 @@
     <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <x-ad-slot :ad="$homeMidAd ?? $portalAds['home_mid_banner'] ?? null" size="leaderboard" hint="970×120 Mid-Feed Banner" />
     </div>
-
-    <!-- 6. Full-Bleed Dark #191919 "Watch Now" Video Section (Plays on News Detail Page!) -->
-    @if($videoStories->isNotEmpty())
-        <section class="bg-[#191919] text-white py-14 my-8">
-            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between mb-6 pb-3 border-b border-white/15">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 bg-[#ce0f2e]"></span>
-                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Watch Now • वीडियो न्यूज़</h2>
-                    </div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">BHARAT LIVE TV</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    @foreach($videoStories->take(3) as $video)
-                        <article class="group">
-                            <a href="{{ route('portal.article', $video->slug) }}#video-player" class="relative block aspect-video overflow-hidden bg-black mb-3">
-                                <img src="{{ $video->image_url }}" alt="{{ $video->title }}" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-300">
-                                <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white text-[#121212] flex items-center justify-center shadow-lg text-xs font-bold group-hover:bg-[#ce0f2e] group-hover:text-white transition">
-                                    ▶
-                                </span>
-                            </a>
-                            <div class="flex items-center justify-between text-xs text-white/60 mb-1.5">
-                                <div>
-                                    <span class="font-semibold text-white">{{ $video->category->name }}</span>
-                                    <span class="mx-1.5">|</span>
-                                    <span>{{ $video->published_at?->diffForHumans() }}</span>
-                                </div>
-                                <x-share-menu :url="route('portal.article', $video->slug)" :title="$video->title" />
-                            </div>
-                            <a href="{{ route('portal.article', $video->slug) }}#video-player">
-                                <h3 class="text-lg font-semibold leading-snug text-white group-hover:text-amber-300 transition line-clamp-2">
-                                    {{ $video->title }}
-                                </h3>
-                            </a>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 
     <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
         <!-- 7. Web Stories Visual Strip -->
@@ -586,5 +662,70 @@
             })
             .catch(() => {});
         }
+        let ytAutoTimer = null;
+        let ytPaused = false;
+
+        function slideYtCarousel(direction) {
+            const track = document.getElementById('yt-video-track');
+            if (!track) return;
+            const step = Math.max(280, Math.floor(track.clientWidth * 0.75));
+            if (direction > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 16) {
+                track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (direction < 0 && track.scrollLeft <= 16) {
+                track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+            } else {
+                track.scrollBy({ left: direction * step, behavior: 'smooth' });
+            }
+        }
+
+        function filterYtChannel(slot, btn) {
+            document.querySelectorAll('.yt-filter-btn').forEach(b => {
+                b.className = 'yt-filter-btn px-2.5 py-1 border border-white/20 bg-white/5 text-white/80 hover:border-white cursor-pointer transition';
+            });
+            if (btn) {
+                btn.className = 'yt-filter-btn px-2.5 py-1 border border-[#ce0f2e] bg-[#ce0f2e] text-white cursor-pointer transition';
+            }
+            document.querySelectorAll('[data-yt-card]').forEach(card => {
+                const match = slot === 'all' || card.dataset.channelSlot === slot;
+                card.classList.toggle('hidden', !match);
+            });
+            document.getElementById('yt-video-track')?.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+
+        function playYtInline(embedUrl, title, watchUrl) {
+            const wrap = document.getElementById('yt-inline-player-wrap');
+            const iframe = document.getElementById('yt-inline-iframe');
+            const titleEl = document.getElementById('yt-inline-title');
+            if (!wrap || !iframe || !embedUrl) {
+                if (watchUrl) window.open(watchUrl, '_blank');
+                return;
+            }
+            ytPaused = true;
+            iframe.src = embedUrl + (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
+            if (titleEl) titleEl.textContent = title || '';
+            wrap.classList.remove('hidden');
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeYtInlinePlayer() {
+            const wrap = document.getElementById('yt-inline-player-wrap');
+            const iframe = document.getElementById('yt-inline-iframe');
+            if (iframe) iframe.src = '';
+            if (wrap) wrap.classList.add('hidden');
+            ytPaused = false;
+        }
+
+        (function initYtAutoSlide() {
+            const section = document.getElementById('yt-carousel-section');
+            if (!section) return;
+            section.addEventListener('mouseenter', () => { ytPaused = true; });
+            section.addEventListener('mouseleave', () => {
+                const playerOpen = !document.getElementById('yt-inline-player-wrap')?.classList.contains('hidden');
+                if (!playerOpen) ytPaused = false;
+            });
+            ytAutoTimer = setInterval(() => {
+                if (!ytPaused) slideYtCarousel(1);
+            }, 5000);
+        })();
     </script>
 @endsection

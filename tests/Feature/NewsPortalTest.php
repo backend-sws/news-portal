@@ -26,8 +26,46 @@ class NewsPortalTest extends TestCase
             ->assertOk()
             ->assertSee('BHARAT')
             ->assertSee('LIVE')
+            ->assertSee('yt-carousel-section')
+            ->assertSee('yt-video-track')
+            ->assertSee('All Channels')
             ->assertDontSee('FirstBihar')
             ->assertDontSee('68%');
+
+        // YouTubeFeedService fetches & merges latest videos from both configured channels
+        \Illuminate\Support\Facades\Http::fake([
+            'https://www.youtube.com/feeds/videos.xml?channel_id=UCrxGiLZ6q4Aet0ad9DCE8og' => \Illuminate\Support\Facades\Http::response(
+                '<?xml version="1.0" encoding="UTF-8"?>
+                <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
+                    <author><name>Bharat Live</name></author>
+                    <entry>
+                        <yt:videoId>vidCh1Old</yt:videoId>
+                        <title>Channel 1 Older Video</title>
+                        <published>2026-12-14T08:00:00+00:00</published>
+                    </entry>
+                </feed>',
+                200
+            ),
+            'https://www.youtube.com/feeds/videos.xml?channel_id=UCriqacTpmPtndV-Bz9dwEUQ' => \Illuminate\Support\Facades\Http::response(
+                '<?xml version="1.0" encoding="UTF-8"?>
+                <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
+                    <author><name>Panchnama</name></author>
+                    <entry>
+                        <yt:videoId>vidCh2New</yt:videoId>
+                        <title>Channel 2 Newest Video</title>
+                        <published>2026-12-14T11:00:00+00:00</published>
+                    </entry>
+                </feed>',
+                200
+            ),
+        ]);
+
+        $ytVideos = app(\App\Services\YouTubeFeedService::class)->getLatestVideos(16, true);
+        $this->assertCount(2, $ytVideos);
+        $this->assertSame('vidCh2New', $ytVideos[0]['video_id']);
+        $this->assertSame(2, $ytVideos[0]['channel_slot']);
+        $this->assertSame('vidCh1Old', $ytVideos[1]['video_id']);
+        $this->assertSame(1, $ytVideos[1]['channel_slot']);
         $this->get('/category/sports')
             ->assertOk()
             ->assertSee('प्रमुख खबर')
