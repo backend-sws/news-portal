@@ -120,6 +120,8 @@ class NewsPortalSeeder extends Seeder
             ['name' => 'टेक & ऑटो', 'name_en' => 'Tech Auto', 'color' => '#2563EB', 'sort_order' => 11, 'is_featured_nav' => false, 'show_in_sidebar' => true],
             ['name' => 'लाइफस्टाइल', 'name_en' => 'Lifestyle', 'color' => '#9333EA', 'sort_order' => 12, 'is_featured_nav' => false, 'show_in_sidebar' => true],
             ['name' => 'कृषि & ग्रामीण', 'name_en' => 'Agriculture', 'color' => '#15803D', 'sort_order' => 13, 'is_featured_nav' => false, 'show_in_sidebar' => true],
+            ['name' => 'पड़ताल', 'name_en' => 'Padtal', 'color' => '#C8102E', 'sort_order' => 14, 'is_featured_nav' => false, 'show_in_sidebar' => true],
+            ['name' => 'भारतनामा', 'name_en' => 'Bharatnama', 'color' => '#B45309', 'sort_order' => 15, 'is_featured_nav' => false, 'show_in_sidebar' => true],
         ];
 
         $categories = [];
@@ -144,7 +146,7 @@ class NewsPortalSeeder extends Seeder
                 'is_breaking' => true,
                 'is_featured' => true,
                 'views_count' => 28420,
-                'video_url' => 'https://www.youtube.com/watch?v=jfKfPfyJRdk',
+                'video_url' => 'https://www.youtube.com/watch?v=5Q7hvyWk2SI',
             ],
             [
                 'category' => 'Bihar',
@@ -200,7 +202,7 @@ class NewsPortalSeeder extends Seeder
                 'is_breaking' => true,
                 'is_featured' => true,
                 'views_count' => 16850,
-                'video_url' => 'https://www.youtube.com/watch?v=jfKfPfyJRdk',
+                'video_url' => 'https://www.youtube.com/watch?v=5Q7hvyWk2SI',
             ],
             [
                 'category' => 'Jharkhand',
@@ -344,7 +346,7 @@ class NewsPortalSeeder extends Seeder
                 'district' => 'गया',
                 'image' => 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=80',
                 'views_count' => 10320,
-                'video_url' => 'https://www.youtube.com/watch?v=jfKfPfyJRdk',
+                'video_url' => 'https://www.youtube.com/watch?v=5Q7hvyWk2SI',
             ],
             [
                 'category' => 'Sports',
@@ -442,7 +444,7 @@ class NewsPortalSeeder extends Seeder
                 'district' => 'दरभंगा',
                 'image' => 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80',
                 'views_count' => 8120,
-                'video_url' => 'https://www.youtube.com/watch?v=jfKfPfyJRdk',
+                'video_url' => 'https://www.youtube.com/watch?v=5Q7hvyWk2SI',
             ],
             [
                 'category' => 'Entertainment',
@@ -475,6 +477,77 @@ class NewsPortalSeeder extends Seeder
                 'district' => 'दरभंगा',
                 'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
                 'views_count' => 7940,
+            ],
+
+            // BHARAT LIVE SIGNATURE SHOWS: PADTAL, BHARATNAMA, INSIDE STORY (6)
+            [
+                'category' => 'Padtal',
+                'user' => $admin,
+                'title' => 'पड़ताल: बिहार की सियासत में JDU और संगठन नेतृत्व को लेकर बड़ी हलचल, दिल्ली से पटना तक बैठकों का दौर',
+                'excerpt' => 'पार्टी की राष्ट्रीय कार्यकारिणी व अहम बैठक से ठीक पहले आंतरिक समीकरणों में बड़ा बदलाव देखने को मिल रहा है।',
+                'content' => '<p><strong>पटना।</strong> भारत लाइव की विशेष पड़ताल में सामने आया है कि जदयू के शीर्ष नेतृत्व और संगठन के बीच आगामी चुनावों की रणनीति को लेकर गहन मंथन चल रहा है।</p><blockquote>"संगठन में नए चेहरों को जिम्मेदारी देने और सामाजिक समीकरणों को मजबूत करने पर अंतिम मुहर जल्द लगेगी।"</blockquote>',
+                'district' => 'पटना',
+                'image' => 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80',
+                'is_featured' => true,
+                'is_breaking' => true,
+                'views_count' => 24800,
+                'video_url' => 'https://www.youtube.com/watch?v=1Lz6p_sXsRY',
+            ],
+            [
+                'category' => 'Bharatnama',
+                'user' => $admin,
+                'title' => 'भारतनामा विश्लेषण: बदलते राजनीतिक समीकरणों में 2029 की सियासी बिसात पर बड़े दलों की नई रणनीति',
+                'excerpt' => 'देश और हिंदी पट्टी के राज्यों में गठबंधन धर्म, नेतृत्व परिवर्तन और चुनावी एजेंडे का भारत लाइव विशेष विश्लेषण।',
+                'content' => '<p><strong>पटना / नई दिल्ली।</strong> भारतनामा में वरिष्ठ संपादकीय टीम ने पिछले 24 घंटों के सियासी घटनाक्रम और आगामी चुनावों पर इसके असर का विस्तृत विश्लेषण किया है।</p><ul><li>बिहार व यूपी के क्षेत्रीय दलों के बीच नया समन्वय</li><li>युवा और अतिपिछड़ा वोट बैंक साधने की कवायद</li><li>संगठनात्मक बदलाव से संभावित असर</li></ul>',
+                'district' => 'पटना',
+                'image' => 'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80',
+                'is_featured' => true,
+                'views_count' => 19340,
+                'video_url' => 'https://www.youtube.com/watch?v=6CGiBj6iiTI',
+            ],
+            [
+                'category' => 'Politics',
+                'user' => $author,
+                'title' => 'इंसाइड स्टोरी: JDU की कमान और उत्तराधिकार की चर्चाओं के बीच पटना से दिल्ली तक बढ़ा सियासी पारा',
+                'excerpt' => 'घोषणा से पहले अटकलों पर विराम या नया यू-टर्न? जानिए बिहार के सियासी गलियारों की पूरी इनसाइड स्टोरी।',
+                'content' => '<p><strong>पटना।</strong> मुख्यमंत्री आवास से लेकर पार्टी कार्यालय तक दिनभर सरगर्मी बनी रही। वरिष्ठ नेताओं ने बंद कमरे में आगामी कार्ययोजना पर चर्चा की।</p>',
+                'district' => 'पटना',
+                'image' => 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1200&q=80',
+                'views_count' => 17620,
+                'video_url' => 'https://www.youtube.com/watch?v=RqeiUoB07SM',
+            ],
+            [
+                'category' => 'Padtal',
+                'user' => $author,
+                'title' => 'Big Breaking: पटना में सामाजिक सम्मेलन से पहले प्रमुख राजनीतिक दलों में हलचल, नए ऐलान की तैयारी',
+                'excerpt' => 'बिहार में जातीय और सामाजिक समीकरणों को मजबूत करने के लिए सभी प्रमुख मोर्चों ने झोंकी ताकत।',
+                'content' => '<p><strong>पटना।</strong> बापू सभागार और मिलर हाई स्कूल मैदान में होने वाले आगामी आयोजनों को लेकर राजनीतिक दलों ने तैयारियां तेज कर दी हैं।</p>',
+                'district' => 'पटना',
+                'image' => 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80',
+                'views_count' => 15280,
+                'video_url' => 'https://www.youtube.com/watch?v=r2YM4I_y-vE',
+            ],
+            [
+                'category' => 'Bharatnama',
+                'user' => $editor,
+                'title' => 'UP-बिहार चुनाव विश्लेषण: गठबंधन की शर्तों पर आर-पार, क्षेत्रीय दलों के सामने सीट बंटवारे की बड़ी चुनौती',
+                'excerpt' => 'बिहार के सियासी अनुभवों के बाद उत्तर प्रदेश और आगामी विधानसभा चुनावों के लिए दलों ने तय की नई लक्ष्मण रेखा।',
+                'content' => '<p><strong>लखनऊ / पटना।</strong> हिंदी पट्टी की राजनीति में गठबंधन दलों के बीच सम्मानजनक सीट हिस्सेदारी को लेकर नए सिरे से बातचीत शुरू हो गई है।</p>',
+                'district' => 'पटना',
+                'image' => 'https://images.unsplash.com/photo-1555848962-6e79363ec58f?auto=format&fit=crop&w=1200&q=80',
+                'views_count' => 13890,
+                'video_url' => 'https://www.youtube.com/watch?v=_MtQ-EhYLd4',
+            ],
+            [
+                'category' => 'Padtal',
+                'user' => $author3,
+                'title' => 'पड़ताल स्पेशल: बिहार के सियासी गलियारों में नए समीकरण की अटकलें, प्रमुख नेताओं के बयानों से बढ़ी चर्चा',
+                'excerpt' => 'आगामी चुनावों से पहले विपक्ष और सत्ता पक्ष के बीच जारी राजनीतिक वार-पलटवार की तथ्यपरक पड़ताल।',
+                'content' => '<p><strong>पटना।</strong> महागठबंधन और एनडीए दोनों खेमों में रणनीतिक बैठकों का सिलसिला जारी है, जिस पर भारत लाइव की टीम लगातार नजर बनाए हुए है।</p>',
+                'district' => 'गया',
+                'image' => 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80',
+                'views_count' => 16450,
+                'video_url' => 'https://www.youtube.com/watch?v=aElQunZrhds',
             ],
         ];
 
@@ -582,7 +655,7 @@ class NewsPortalSeeder extends Seeder
             [
                 'slot' => 'sidebar_top',
                 'image_url' => 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80',
-                'target_url' => 'https://bharatlive.com/',
+                'target_url' => 'https://www.bharatlive.co.in/',
                 'is_active' => true,
             ]
         );
@@ -592,7 +665,7 @@ class NewsPortalSeeder extends Seeder
             [
                 'slot' => 'header_banner',
                 'image_url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=80',
-                'target_url' => 'https://bharatlive.com/',
+                'target_url' => 'https://www.bharatlive.co.in/',
                 'is_active' => true,
             ]
         );
@@ -675,7 +748,7 @@ class NewsPortalSeeder extends Seeder
                         [
                             'image' => $st['cover_image'],
                             'heading' => $st['title'],
-                            'caption' => 'Bharat Live Special Visual Story — ग्राउंड से सीधी तस्वीरें और मुख्य तथ्य।',
+                            'caption' => 'Bharat Live (पड़ताल व पंचनामा स्पेशल) — ग्राउंड से सीधी तस्वीरें और मुख्य तथ्य।',
                         ],
                     ],
                     'is_active' => true,
@@ -696,7 +769,7 @@ class NewsPortalSeeder extends Seeder
             ]);
         }
 
-        SiteSetting::setValue('live_tv_url', 'https://www.youtube.com/embed/jfKfPfyJRdk');
+        SiteSetting::setValue('live_tv_url', 'https://www.youtube.com/embed/5Q7hvyWk2SI');
 
         // Sample Job Openings & Inquiries
         JobPosting::query()->updateOrCreate(
