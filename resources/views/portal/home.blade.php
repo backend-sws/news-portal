@@ -58,16 +58,37 @@
                             class="w-11 h-11 rounded-full bg-black/50 hover:bg-[#ce0f2e] border border-white/25 text-white flex items-center justify-center transition cursor-pointer">›</button>
                 </div>
 
-                <!-- Bottom-Right Vertical Headline Switcher -->
-                <div class="hidden xl:block absolute right-8 bottom-10 z-20 w-96 bg-black/75 backdrop-blur-xs border border-white/15 divide-y divide-white/15">
-                    @foreach($heroSlides as $idx => $switcher)
-                        <button type="button" onclick="setHeroSlide({{ $idx }})"
-                                data-hero-tab="{{ $idx }}"
-                                class="w-full text-left px-4 py-3 transition hover:bg-white/10 cursor-pointer {{ $idx === 0 ? 'border-l-4 border-l-[#ce0f2e] bg-white/10' : '' }}">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">{{ $switcher->category->name }}</span>
-                            <span class="text-sm font-semibold text-white line-clamp-2 leading-snug">{{ $switcher->title }}</span>
-                        </button>
-                    @endforeach
+                <!-- Bottom-Right Vertical Auto-Scrolling Headline Switcher -->
+                <div class="hidden xl:flex flex-col absolute right-8 bottom-8 z-20 w-96 bg-black/80 backdrop-blur-xs border border-white/15">
+                    <div class="px-4 py-2 border-b border-white/15 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#ce0f2e] animate-ping"></span>
+                            LIVE HEADLINES
+                        </span>
+                        <!-- <span class="text-white/50">Hover to pause</span> -->
+                    </div>
+                    <div class="h-[296px] overflow-hidden relative">
+                        <div class="{{ $heroSlides->count() > 1 ? 'animate-hero-vertical' : 'flex flex-col' }}">
+                            @foreach($heroSlides as $idx => $switcher)
+                                <button type="button" onclick="setHeroSlide({{ $idx }})"
+                                        data-hero-tab="{{ $idx }}"
+                                        class="w-full text-left px-4 py-3 border-b border-white/15 transition hover:bg-white/10 cursor-pointer {{ $idx === 0 ? 'border-l-4 border-l-[#ce0f2e] bg-white/10' : '' }}">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">{{ $switcher->category->name }}</span>
+                                    <span class="text-sm font-semibold text-white line-clamp-2 leading-snug">{{ $switcher->title }}</span>
+                                </button>
+                            @endforeach
+                            @if($heroSlides->count() > 1)
+                                @foreach($heroSlides as $idx => $switcher)
+                                    <button type="button" onclick="setHeroSlide({{ $idx }})"
+                                            data-hero-tab="{{ $idx }}"
+                                            class="w-full text-left px-4 py-3 border-b border-white/15 transition hover:bg-white/10 cursor-pointer {{ $idx === 0 ? 'border-l-4 border-l-[#ce0f2e] bg-white/10' : '' }}">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">{{ $switcher->category->name }}</span>
+                                        <span class="text-sm font-semibold text-white line-clamp-2 leading-snug">{{ $switcher->title }}</span>
+                                    </button>
+                                @endforeach
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

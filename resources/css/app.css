@@ -70,6 +70,25 @@
     animation-play-state: paused;
 }
 
+@keyframes hero-ticker-up {
+    0% {
+        transform: translateY(0%);
+    }
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+.animate-hero-vertical {
+    display: flex;
+    flex-direction: column;
+    animation: hero-ticker-up 22s linear infinite;
+}
+
+.animate-hero-vertical:hover {
+    animation-play-state: paused;
+}
+
 .article-body h2 {
     font-family: var(--font-display);
     font-size: 1.5rem;
