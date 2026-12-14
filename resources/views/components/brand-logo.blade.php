@@ -2,8 +2,8 @@
 
 @php
     $logoPath = $settings['site_logo'] ?? '';
-    $primary = $settings['brand_name_primary'] ?? 'FIRST';
-    $accent = $settings['brand_name_accent'] ?? 'BIHAR';
+    $primary = $settings['brand_name_primary'] ?? 'BHARAT';
+    $accent = $settings['brand_name_accent'] ?? 'LIVE';
     $tagline = $settings['brand_tagline'] ?? '';
     $textClass = match ($size) {
         'sm' => 'text-lg sm:text-xl',

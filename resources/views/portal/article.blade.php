@@ -1,6 +1,7 @@
 @extends('layouts.portal')
 
-@section('title', ($article->meta_title ?: $article->title) . ' — FirstBihar')
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
+@section('title', ($article->meta_title ?: $article->title) . ' — ' . $brandFull)
 @section('meta_description', $article->meta_description ?: $article->excerpt)
 
 @section('meta_tags')
@@ -127,7 +128,7 @@
                             <img src="{{ $article->image_url }}" alt="{{ $article->title }}" class="w-full max-h-[520px] object-cover">
 
                             @if($article->audio_stream_url)
-                                <!-- FirstBihar-style Crimson Thumbnail Audio Overlay Pill -->
+                                <!-- Bharat Live Crimson Thumbnail Audio Overlay Pill -->
                                 <div class="absolute bottom-3 right-3 z-20 flex items-center gap-2">
                                     <button type="button" id="audio-toggle-btn" onclick="toggleArticleAudio()"
                                             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#ce0f2e] hover:bg-[#a50c25] text-white shadow-xl text-xs font-bold cursor-pointer transition">

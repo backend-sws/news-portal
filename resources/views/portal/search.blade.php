@@ -1,6 +1,7 @@
 @extends('layouts.portal')
 
-@section('title', 'खबरें खोजें — FirstBihar')
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
+@section('title', 'खबरें खोजें — ' . $brandFull)
 
 @section('content')
     <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

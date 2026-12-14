@@ -26,7 +26,7 @@ class NewsPortalSeeder extends Seeder
         $this->call(StateDistrictSeeder::class);
 
         $admin = User::query()->updateOrCreate(
-            ['email' => 'admin@firstbihar.test'],
+            ['email' => 'admin@bharatlive.test'],
             [
                 'name' => 'राजीव रंजन (Chief Admin)',
                 'phone' => '+91 9835011223',
@@ -42,7 +42,7 @@ class NewsPortalSeeder extends Seeder
         );
 
         $editor = User::query()->updateOrCreate(
-            ['email' => 'editor@firstbihar.test'],
+            ['email' => 'editor@bharatlive.test'],
             [
                 'name' => 'अंकिता सिंह (Desk Editor)',
                 'phone' => '+91 9835022334',
@@ -58,7 +58,7 @@ class NewsPortalSeeder extends Seeder
         );
 
         $author = User::query()->updateOrCreate(
-            ['email' => 'author@firstbihar.test'],
+            ['email' => 'author@bharatlive.test'],
             [
                 'name' => 'सौरभ कुमार (Reporter)',
                 'phone' => '+91 9835033445',
@@ -74,7 +74,7 @@ class NewsPortalSeeder extends Seeder
         );
 
         $author2 = User::query()->updateOrCreate(
-            ['email' => 'priya@firstbihar.test'],
+            ['email' => 'priya@bharatlive.test'],
             [
                 'name' => 'प्रिया शर्मा (Correspondent)',
                 'phone' => '+91 9835044556',
@@ -90,7 +90,7 @@ class NewsPortalSeeder extends Seeder
         );
 
         $author3 = User::query()->updateOrCreate(
-            ['email' => 'rohit@firstbihar.test'],
+            ['email' => 'rohit@bharatlive.test'],
             [
                 'name' => 'रोहित वर्मा (Bureau Chief)',
                 'phone' => '+91 9835055667',
@@ -578,11 +578,11 @@ class NewsPortalSeeder extends Seeder
 
         // Advertisements
         Advertisement::query()->updateOrCreate(
-            ['title' => 'FirstBihar Digital Partner'],
+            ['title' => 'Bharat Live Digital Partner'],
             [
                 'slot' => 'sidebar_top',
                 'image_url' => 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80',
-                'target_url' => 'https://firstbihar.com/',
+                'target_url' => 'https://bharatlive.com/',
                 'is_active' => true,
             ]
         );
@@ -592,14 +592,14 @@ class NewsPortalSeeder extends Seeder
             [
                 'slot' => 'header_banner',
                 'image_url' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=80',
-                'target_url' => 'https://firstbihar.com/',
+                'target_url' => 'https://bharatlive.com/',
                 'is_active' => true,
             ]
         );
 
         // Pending Reporter Applications for Admin Approval Demo
         User::query()->updateOrCreate(
-            ['email' => 'applicant@firstbihar.test'],
+            ['email' => 'applicant@bharatlive.test'],
             [
                 'name' => 'विकास झा (Applicant)',
                 'phone' => '+91 9876501234',
@@ -615,7 +615,7 @@ class NewsPortalSeeder extends Seeder
         );
 
         User::query()->updateOrCreate(
-            ['email' => 'deepak.reporter@firstbihar.test'],
+            ['email' => 'deepak.reporter@bharatlive.test'],
             [
                 'name' => 'दीपक मिश्रा (Applicant)',
                 'phone' => '+91 9876509988',
@@ -675,7 +675,7 @@ class NewsPortalSeeder extends Seeder
                         [
                             'image' => $st['cover_image'],
                             'heading' => $st['title'],
-                            'caption' => 'FirstBihar Special Visual Story — ग्राउंड से सीधी तस्वीरें और मुख्य तथ्य।',
+                            'caption' => 'Bharat Live Special Visual Story — ग्राउंड से सीधी तस्वीरें और मुख्य तथ्य।',
                         ],
                     ],
                     'is_active' => true,

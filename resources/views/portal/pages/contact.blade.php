@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Contact Us — '.$brandFull)
 
 @section('content')
@@ -28,7 +28,7 @@
                         </div>
                         <div>
                             <span class="text-[11px] uppercase tracking-wider text-white/50 block">Email &amp; Phone</span>
-                            <span>{{ $siteSettings['contact_email'] ?? 'desk@firstbihar.test' }}</span><br>
+                            <span>{{ $siteSettings['contact_email'] ?? 'desk@bharatlive.test' }}</span><br>
                             <span>{{ $siteSettings['contact_phone'] ?? '+91 98350 00112' }}</span>
                         </div>
                     </div>

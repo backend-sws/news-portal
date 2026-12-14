@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Newsroom Login — '.$brandFull)
 
 @section('content')
@@ -11,7 +11,7 @@
                 <div>
                     <div class="flex items-center gap-2 mb-6">
                         <span class="w-2.5 h-2.5 bg-[#ce0f2e]"></span>
-                        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">FIRSTBIHAR NEWSROOM</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">BHARAT LIVE NEWSROOM</span>
                     </div>
                     <h1 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
                         संपादकीय एवं रिपोर्टर डेस्क में आपका स्वागत है।
@@ -40,19 +40,19 @@
                 <div class="mt-10 pt-6 border-t border-white/15 text-xs">
                     <p class="font-bold uppercase tracking-wider text-white/50 mb-3">Quick Demo Accounts (Pass: <code class="text-amber-300">password</code>)</p>
                     <div class="grid grid-cols-1 gap-2">
-                        <button type="button" onclick="fillLogin('admin@firstbihar.test')"
+                        <button type="button" onclick="fillLogin('admin@bharatlive.test')"
                                 class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Admin:</strong> admin@firstbihar.test</span>
+                            <span><strong>Admin:</strong> admin@bharatlive.test</span>
                             <span class="text-amber-400 font-semibold">Fill →</span>
                         </button>
-                        <button type="button" onclick="fillLogin('editor@firstbihar.test')"
+                        <button type="button" onclick="fillLogin('editor@bharatlive.test')"
                                 class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Editor:</strong> editor@firstbihar.test</span>
+                            <span><strong>Editor:</strong> editor@bharatlive.test</span>
                             <span class="text-amber-400 font-semibold">Fill →</span>
                         </button>
-                        <button type="button" onclick="fillLogin('author@firstbihar.test')"
+                        <button type="button" onclick="fillLogin('author@bharatlive.test')"
                                 class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Author:</strong> author@firstbihar.test</span>
+                            <span><strong>Author:</strong> author@bharatlive.test</span>
                             <span class="text-amber-400 font-semibold">Fill →</span>
                         </button>
                     </div>
@@ -80,7 +80,7 @@
                             Email Address *
                         </label>
                         <input type="email" id="login-email" name="email" value="{{ old('email') }}" required autofocus
-                               placeholder="reporter@firstbihar.test"
+                               placeholder="reporter@bharatlive.test"
                                class="w-full border hairline-border bg-[#f7f7f7] dark:bg-[#191919] px-4 py-3 text-sm focus:border-[#ce0f2e] focus:bg-white dark:focus:bg-[#121212] focus:outline-none">
                         @error('email') <p class="text-xs text-[#ce0f2e] font-medium mt-1.5">{{ $message }}</p> @enderror
                     </div>

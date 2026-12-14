@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Apply as Reporter / Author — '.$brandFull)
 
 @section('content')
@@ -14,7 +14,7 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">JOURNALISM CAREERS</span>
                     </div>
                     <h1 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
-                        FirstBihar के साथ जुड़कर अपने ज़िले की आवाज़ बनें।
+                        Bharat Live के साथ जुड़कर अपने ज़िले की आवाज़ बनें।
                     </h1>
                     <p class="mt-4 text-sm text-white/70 leading-relaxed">
                         बिहार और झारखंड के हर प्रखंड और ज़िले से निष्पक्ष पत्रकारिता करने वाले रिपोर्टर्स व लेखकों का स्वागत है।

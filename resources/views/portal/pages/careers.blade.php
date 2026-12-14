@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Careers & Job Openings — '.$brandFull)
 
 @section('content')

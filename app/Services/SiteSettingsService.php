@@ -31,13 +31,13 @@ class SiteSettingsService
     public function defaults(): array
     {
         return [
-            'brand_name_primary' => 'FIRST',
-            'brand_name_accent' => 'BIHAR',
+            'brand_name_primary' => 'BHARAT',
+            'brand_name_accent' => 'LIVE',
             'brand_tagline' => 'NEWS NETWORK',
-            'site_title_suffix' => 'बिहार-झारखंड का अग्रणी डिजिटल न्यूज़ नेटवर्क',
-            'company_name' => 'FirstBihar Digital News Network Pvt. Ltd.',
-            'footer_about' => 'बिहार और झारखंड का भरोसेमंद डिजिटल न्यूज़ नेटवर्क। राजनीति, अपराध, शिक्षा, खेल और हर ज़िले की ग्राउंड रिपोर्ट सबसे पहले।',
-            'contact_email' => 'desk@firstbihar.test',
+            'site_title_suffix' => 'भारत और बिहार-झारखंड का अग्रणी डिजिटल न्यूज़ नेटवर्क',
+            'company_name' => 'Bharat Live Digital News Network Pvt. Ltd.',
+            'footer_about' => 'भारत और बिहार-झारखंड का भरोसेमंद डिजिटल न्यूज़ नेटवर्क। राजनीति, अपराध, शिक्षा, खेल और हर ज़िले की ग्राउंड रिपोर्ट सबसे पहले।',
+            'contact_email' => 'desk@bharatlive.test',
             'contact_phone' => '+91 98350 00112',
             'office_address' => 'बोरिंग रोड, पटना, बिहार - 800001',
             'site_logo' => '',

@@ -1,5 +1,5 @@
 @php
-    $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR'));
+    $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE'));
 @endphp
 <!DOCTYPE html>
 <html lang="hi">

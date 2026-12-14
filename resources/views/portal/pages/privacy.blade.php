@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Privacy Policy — '.$brandFull)
 
 @section('content')
@@ -28,7 +28,7 @@
                 </section>
                 <section>
                     <h2 class="font-editorial text-xl font-bold text-[#121212] dark:text-white mb-2">4. Contact Privacy Officer</h2>
-                    <p>For data removal or privacy questions, email us at <strong>{{ $siteSettings['contact_email'] ?? 'desk@firstbihar.test' }}</strong> or write to {{ $siteSettings['office_address'] ?? 'Patna, Bihar' }}.</p>
+                    <p>For data removal or privacy questions, email us at <strong>{{ $siteSettings['contact_email'] ?? 'desk@bharatlive.test' }}</strong> or write to {{ $siteSettings['office_address'] ?? 'Patna, Bihar' }}.</p>
                 </section>
             </div>
         </div>

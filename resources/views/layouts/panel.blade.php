@@ -1,6 +1,6 @@
 @php
-    $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR'));
-    $brandMonogram = mb_substr($siteSettings['brand_name_primary'] ?? 'F', 0, 1).mb_substr($siteSettings['brand_name_accent'] ?? 'B', 0, 1);
+    $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE'));
+    $brandMonogram = mb_substr($siteSettings['brand_name_primary'] ?? 'B', 0, 1).mb_substr($siteSettings['brand_name_accent'] ?? 'L', 0, 1);
 @endphp
 <!DOCTYPE html>
 <html lang="en">

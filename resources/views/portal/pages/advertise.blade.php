@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'FIRST').' '.($siteSettings['brand_name_accent'] ?? 'BIHAR')); @endphp
+@php $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE')); @endphp
 @section('title', 'Advertise With Us — '.$brandFull)
 
 @section('content')
@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <p class="mt-8 pt-4 border-t border-white/15 text-xs text-white/60">
-                    Direct Ads Desk: {{ $siteSettings['contact_email'] ?? 'desk@firstbihar.test' }}
+                    Direct Ads Desk: {{ $siteSettings['contact_email'] ?? 'desk@bharatlive.test' }}
                 </p>
             </div>
 

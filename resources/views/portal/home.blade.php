@@ -340,7 +340,7 @@
                         <span class="w-2.5 h-2.5 bg-[#ce0f2e]"></span>
                         <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Watch Now • वीडियो न्यूज़</h2>
                     </div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">FIRSTBIHAR TV</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">BHARAT LIVE TV</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

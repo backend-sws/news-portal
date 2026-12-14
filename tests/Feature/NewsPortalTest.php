@@ -24,7 +24,9 @@ class NewsPortalTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('FIRST')
+            ->assertSee('BHARAT')
+            ->assertSee('LIVE')
+            ->assertDontSee('FirstBihar')
             ->assertDontSee('68%');
         $this->get('/category/sports')
             ->assertOk()
@@ -38,8 +40,8 @@ class NewsPortalTest extends TestCase
             ->assertSee('बेगूसराय')
             ->assertSee('हज़ारीबाग');
 
-        $this->get('/login')->assertOk()->assertSee('FIRST')->assertSee('LIVE TV')->assertSee('Sign In to Your Account');
-        $this->get('/apply-author')->assertOk()->assertSee('FIRST')->assertSee('Apply as Author / Reporter');
+        $this->get('/login')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('LIVE TV')->assertSee('Sign In to Your Account');
+        $this->get('/apply-author')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('Apply as Author / Reporter');
 
         $article = Article::query()->published()->whereNotNull('video_url')->firstOrFail();
         $this->get(route('portal.article', $article->slug))
@@ -136,20 +138,20 @@ class NewsPortalTest extends TestCase
 
         $this->post('/register', [
             'name' => 'New Reporter',
-            'email' => 'newreporter@firstbihar.test',
+            'email' => 'newreporter@bharatlive.test',
             'phone' => '9876543210',
             'district' => 'पटना',
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ])->assertRedirect(route('auth.login'));
 
-        $applicant = User::query()->where('email', 'newreporter@firstbihar.test')->firstOrFail();
+        $applicant = User::query()->where('email', 'newreporter@bharatlive.test')->firstOrFail();
         $this->assertSame('pending', $applicant->application_status);
         $this->assertFalse($applicant->is_active);
 
         // Cannot login before Admin approval
         $this->post('/login', [
-            'email' => 'newreporter@firstbihar.test',
+            'email' => 'newreporter@bharatlive.test',
             'password' => 'password123',
         ])->assertSessionHasErrors('email');
 
@@ -158,7 +160,7 @@ class NewsPortalTest extends TestCase
         // Admin can edit applicant details
         $this->actingAs($admin)->put(route('panel.users.update', $applicant), [
             'name' => 'Updated Applicant Name',
-            'email' => 'newreporter@firstbihar.test',
+            'email' => 'newreporter@bharatlive.test',
             'phone' => '9876543210',
             'district' => 'पटना',
             'designation' => 'Bureau Reporter',
@@ -175,7 +177,7 @@ class NewsPortalTest extends TestCase
 
         // Now applicant can login
         $this->post('/login', [
-            'email' => 'newreporter@firstbihar.test',
+            'email' => 'newreporter@bharatlive.test',
             'password' => 'password123',
         ])->assertRedirect(route('panel.dashboard'));
     }
