@@ -19,6 +19,8 @@
             </div>
         </div>
 
+        <x-ad-slot :ad="$portalAds['search_top_banner'] ?? null" size="leaderboard" hint="970×120 Author Page Banner" class="my-8" />
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
             @foreach($articles as $article)
                 <article class="group flex flex-col border-b hairline-border pb-4">

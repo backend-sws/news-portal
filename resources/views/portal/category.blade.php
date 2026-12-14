@@ -21,6 +21,8 @@
             </span>
         </div>
 
+        <x-ad-slot :ad="$portalAds['category_top_banner'] ?? null" size="leaderboard" hint="970×120 Category Banner" class="mb-8" />
+
         <!-- Top Hero Section: Category Lead Banner (Left) + Non-Header Categories (Right) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10 pb-8 border-b hairline-border">
             <!-- Left 8 cols: Category Featured News Banner -->
@@ -173,6 +175,9 @@
                         @endforeach
                     </div>
                 </div>
+
+                <x-ad-slot :ad="$portalAds['sidebar_top'] ?? $sidebarAd ?? null" size="sidebar" hint="300×250 Sidebar Top" />
+                <x-ad-slot :ad="$portalAds['sidebar_bottom'] ?? null" size="tall_sidebar" hint="300×360 Sidebar Tall" />
             </aside>
         </div>
     </div>

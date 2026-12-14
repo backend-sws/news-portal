@@ -265,16 +265,36 @@ class NewsPortalTest extends TestCase
         $this->actingAs($admin)->get(route('panel.comments.index', ['status' => 'pending']))->assertOk();
         $this->actingAs($admin)->get(route('panel.settings.edit'))->assertOk();
 
-        // Admin updates site branding & company settings dynamically
+        // Admin updates site branding, Bharat Live Gold palette, and 2nd Instagram/YouTube links
         $this->actingAs($admin)->put(route('panel.settings.update'), [
+            'theme_palette' => 'bharat_gold',
             'brand_name_primary' => 'BIHAR',
             'brand_name_accent' => 'TODAY',
             'brand_tagline' => 'LIVE PORTAL',
             'company_name' => 'Bihar Today Media Pvt. Ltd.',
             'weather_city' => 'Patna',
+            'social_instagram_2' => 'https://instagram.com/bharatlive2',
+            'social_youtube_2' => 'https://youtube.com/@Panchnama',
         ])->assertRedirect()->assertSessionHas('success');
 
-        $this->get('/')->assertOk()->assertSee('BIHAR')->assertSee('TODAY')->assertSee('Bihar Today Media Pvt. Ltd.');
+        $this->get('/')->assertOk()
+            ->assertSee('theme-bharat-gold')
+            ->assertSee('BIHAR')
+            ->assertSee('TODAY')
+            ->assertSee('Bihar Today Media Pvt. Ltd.')
+            ->assertSee('https://instagram.com/bharatlive2')
+            ->assertSee('https://youtube.com/@Panchnama');
+
+        // Admin Ads & Banners manager works for multi-slot placements
+        $this->actingAs($admin)->get(route('panel.ads.index'))->assertOk();
+        $this->actingAs($admin)->post(route('panel.ads.store'), [
+            'title' => 'Mid-Feed Sponsor Banner',
+            'slot' => 'home_mid_banner',
+            'image_url' => 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80',
+            'target_url' => 'https://www.bharatlive.co.in/',
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $this->get('/')->assertOk()->assertSee('Mid-Feed Sponsor Banner');
 
         // Robust password change verifies current password
         $this->actingAs($admin)->put(route('panel.profile.password'), [

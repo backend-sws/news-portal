@@ -31,6 +31,7 @@ class SiteSettingsService
     public function defaults(): array
     {
         return [
+            'theme_palette' => 'classic_crimson',
             'brand_name_primary' => 'BHARAT',
             'brand_name_accent' => 'LIVE',
             'brand_tagline' => 'PIONEER OF DIGITAL JOURNALISM',
@@ -44,10 +45,13 @@ class SiteSettingsService
             'site_favicon' => '',
             'live_tv_url' => 'https://www.youtube.com/embed/5Q7hvyWk2SI',
             'weather_city' => 'Patna',
+            'show_ad_placeholders' => '1',
             'social_facebook' => 'https://www.facebook.com/NewsBiharLive',
             'social_twitter' => 'https://twitter.com/mybharatLive',
             'social_instagram' => 'https://www.instagram.com/mybharatlive',
+            'social_instagram_2' => '',
             'social_youtube' => 'https://www.youtube.com/@BharatLive',
+            'social_youtube_2' => 'https://www.youtube.com/channel/UCriqacTpmPtndV-Bz9dwEUQ',
             'social_whatsapp' => 'https://whatsapp.com',
             'social_telegram' => 'https://t.me',
         ];
@@ -59,6 +63,7 @@ class SiteSettingsService
     public function update(array $data, ?UploadedFile $logo = null, ?UploadedFile $favicon = null): void
     {
         $keys = [
+            'theme_palette',
             'brand_name_primary',
             'brand_name_accent',
             'brand_tagline',
@@ -70,10 +75,13 @@ class SiteSettingsService
             'office_address',
             'live_tv_url',
             'weather_city',
+            'show_ad_placeholders',
             'social_facebook',
             'social_twitter',
             'social_instagram',
+            'social_instagram_2',
             'social_youtube',
+            'social_youtube_2',
             'social_whatsapp',
             'social_telegram',
         ];

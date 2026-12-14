@@ -146,3 +146,50 @@
         padding-right: 0.5rem;
     }
 }
+
+/* Bharat Live Logo Gold & Black Palette (toggled via Site Settings -> theme_palette = bharat_gold) */
+html.theme-bharat-gold .bg-\[\#ce0f2e\] {
+    background-color: #b47b08 !important;
+}
+
+html.theme-bharat-gold .hover\:bg-\[\#a50c25\]:hover,
+html.theme-bharat-gold .hover\:bg-\[\#ce0f2e\]:hover {
+    background-color: #8f6005 !important;
+}
+
+html.theme-bharat-gold .text-\[\#ce0f2e\] {
+    color: #b47b08 !important;
+}
+
+html.theme-bharat-gold.dark .text-\[\#ce0f2e\],
+html.theme-bharat-gold .bg-\[\#121212\] .text-\[\#ce0f2e\] {
+    color: #e5b83b !important;
+}
+
+html.theme-bharat-gold .hover\:text-\[\#ce0f2e\]:hover,
+html.theme-bharat-gold .group:hover .group-hover\:text-\[\#ce0f2e\] {
+    color: #b47b08 !important;
+}
+
+html.theme-bharat-gold.dark .hover\:text-\[\#ce0f2e\]:hover,
+html.theme-bharat-gold.dark .group:hover .group-hover\:text-\[\#ce0f2e\] {
+    color: #e5b83b !important;
+}
+
+html.theme-bharat-gold .border-\[\#ce0f2e\],
+html.theme-bharat-gold .border-t-\[\#ce0f2e\],
+html.theme-bharat-gold .border-l-\[\#ce0f2e\],
+html.theme-bharat-gold .border-b-\[\#ce0f2e\],
+html.theme-bharat-gold .hover\:border-\[\#ce0f2e\]:hover,
+html.theme-bharat-gold .focus\:border-\[\#ce0f2e\]:focus {
+    border-color: #d4af37 !important;
+}
+
+html.theme-bharat-gold .bg-\[\#ce0f2e\]\/15 {
+    background-color: rgba(212, 175, 55, 0.16) !important;
+}
+
+html.theme-bharat-gold .article-body blockquote {
+    border-left-color: #d4af37;
+    background: rgba(212, 175, 55, 0.08);
+}

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\CustomAuthController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\Panel\AdController;
 use App\Http\Controllers\Panel\ArticleController;
 use App\Http\Controllers\Panel\CareerController;
 use App\Http\Controllers\Panel\CategoryController;
@@ -128,6 +129,11 @@ Route::prefix('panel')
 
             Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
             Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
+
+            Route::get('/ads', [AdController::class, 'index'])->name('ads.index');
+            Route::post('/ads', [AdController::class, 'store'])->name('ads.store');
+            Route::patch('/ads/{ad}/toggle', [AdController::class, 'toggle'])->name('ads.toggle');
+            Route::delete('/ads/{ad}', [AdController::class, 'destroy'])->name('ads.destroy');
 
             Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
             Route::patch('/inquiries/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('inquiries.status');

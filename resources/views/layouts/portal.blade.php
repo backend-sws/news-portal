@@ -1,8 +1,9 @@
 @php
     $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE'));
+    $themePalette = $siteSettings['theme_palette'] ?? 'classic_crimson';
 @endphp
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="{{ $themePalette === 'bharat_gold' ? 'theme-bharat-gold' : '' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -177,8 +178,13 @@
         @yield('content')
     </main>
 
+    <!-- Pre-Footer Ad Slot -->
+    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <x-ad-slot :ad="$footerAd ?? null" size="leaderboard" hint="970×120 Pre-Footer Banner" />
+    </div>
+
     <!-- Editorial Dark Footer with Brand Logo, Company Info & Social SVG Icons -->
-    <footer class="bg-[#121212] text-white mt-16 border-t-4 border-[#ce0f2e]">
+    <footer class="bg-[#121212] text-white mt-10 border-t-4 border-[#ce0f2e]">
         <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
                 <!-- Brand Logo + Company Info + Social Icons -->
@@ -213,15 +219,29 @@
                             </a>
                         @endif
                         @if(! empty($siteSettings['social_instagram']))
-                            <a href="{{ $siteSettings['social_instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"
+                            <a href="{{ $siteSettings['social_instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"
                                class="w-9 h-9 border border-white/15 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center transition">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
                             </a>
                         @endif
+                        @if(! empty($siteSettings['social_instagram_2']))
+                            <a href="{{ $siteSettings['social_instagram_2'] }}" target="_blank" rel="noopener" aria-label="Instagram 2" title="Instagram (Channel 2)"
+                               class="relative w-9 h-9 border border-white/15 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center transition">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                                <span class="absolute -top-1 -right-1 px-1 bg-amber-400 text-[#121212] text-[8px] font-extrabold leading-tight">2</span>
+                            </a>
+                        @endif
                         @if(! empty($siteSettings['social_youtube']))
-                            <a href="{{ $siteSettings['social_youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube"
+                            <a href="{{ $siteSettings['social_youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"
                                class="w-9 h-9 border border-white/15 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center transition">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                            </a>
+                        @endif
+                        @if(! empty($siteSettings['social_youtube_2']))
+                            <a href="{{ $siteSettings['social_youtube_2'] }}" target="_blank" rel="noopener" aria-label="YouTube 2" title="YouTube (Channel 2)"
+                               class="relative w-9 h-9 border border-white/15 bg-white/5 hover:bg-[#ce0f2e] hover:border-[#ce0f2e] flex items-center justify-center transition">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                                <span class="absolute -top-1 -right-1 px-1 bg-amber-400 text-[#121212] text-[8px] font-extrabold leading-tight">2</span>
                             </a>
                         @endif
                         @if(! empty($siteSettings['social_whatsapp']))

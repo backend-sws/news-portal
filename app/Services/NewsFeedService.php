@@ -114,6 +114,7 @@ class NewsFeedService
 
         $sidebarAd = Advertisement::query()->activeSlot('sidebar_top')->latest()->first();
         $headerAd = Advertisement::query()->activeSlot('header_banner')->latest()->first();
+        $homeMidAd = Advertisement::query()->activeSlot('home_mid_banner')->latest()->first();
         $webStories = WebStory::query()->active()->take(8)->get();
         $activePoll = Poll::query()->with('options')->current()->first();
         $liveTvUrl = SiteSetting::getValue('live_tv_url');
@@ -160,6 +161,7 @@ class NewsFeedService
             'categorySections' => $categorySections,
             'sidebarAd' => $sidebarAd,
             'headerAd' => $headerAd,
+            'homeMidAd' => $homeMidAd,
             'webStories' => $webStories,
             'activePoll' => $activePoll,
             'liveTvUrl' => $liveTvUrl,
@@ -283,8 +285,9 @@ class NewsFeedService
             ->get();
 
         $comments = $article->comments()->approved()->take(25)->get();
+        $articleInlineAd = Advertisement::query()->activeSlot('article_inline')->latest()->first();
 
-        return compact('article', 'related', 'trending', 'comments');
+        return compact('article', 'related', 'trending', 'comments', 'articleInlineAd');
     }
 
     public function votePoll(PollOption $option): PollOption

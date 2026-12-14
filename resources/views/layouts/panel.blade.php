@@ -1,9 +1,10 @@
 @php
     $brandFull = trim(($siteSettings['brand_name_primary'] ?? 'BHARAT').' '.($siteSettings['brand_name_accent'] ?? 'LIVE'));
     $brandMonogram = mb_substr($siteSettings['brand_name_primary'] ?? 'B', 0, 1).mb_substr($siteSettings['brand_name_accent'] ?? 'L', 0, 1);
+    $themePalette = $siteSettings['theme_palette'] ?? 'classic_crimson';
 @endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="{{ $themePalette === 'bharat_gold' ? 'theme-bharat-gold' : '' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -165,6 +166,14 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                             </svg>
                             <span class="sidebar-label truncate">Site Settings &amp; Branding</span>
+                        </a>
+
+                        <a href="{{ route('panel.ads.index') }}" data-tooltip="Ad Spaces & Banners"
+                           class="sidebar-nav-link flex items-center gap-3 px-3.5 py-2.5 border-l-3 transition {{ request()->routeIs('panel.ads.*') ? 'border-[#ce0f2e] bg-[#ce0f2e]/15 text-white font-bold' : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('panel.ads.*') ? 'text-[#ce0f2e]' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                            </svg>
+                            <span class="sidebar-label truncate">Ad Spaces &amp; Banners</span>
                         </a>
 
                         <a href="{{ route('panel.inquiries.index') }}" data-tooltip="Contact & Ad Inquiries"

@@ -77,13 +77,7 @@
     <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- 2. Ad Slot Banner 1 -->
-        @if($headerAd)
-            <div class="my-8 border hairline-border bg-[#f7f7f7] dark:bg-[#191919] overflow-hidden">
-                <a href="{{ $headerAd->target_url ?? '#' }}" target="_blank" rel="noopener" class="block">
-                    <img src="{{ $headerAd->image_url }}" alt="{{ $headerAd->title }}" class="w-full h-24 sm:h-28 object-cover">
-                </a>
-            </div>
-        @endif
+        <x-ad-slot :ad="$headerAd" size="leaderboard" hint="970×90 Header Banner" class="my-8" />
 
         <!-- 3. Trending + Live Poll + Bihar/Jharkhand Tabbed News Strip -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-6 border-t hairline-border">
@@ -217,6 +211,9 @@
                         </div>
                     </div>
                 @endif
+
+                <x-ad-slot :ad="$portalAds['sidebar_top'] ?? $sidebarAd ?? null" size="sidebar" hint="300×250 Sidebar Top" />
+                <x-ad-slot :ad="$portalAds['sidebar_bottom'] ?? null" size="tall_sidebar" hint="300×360 Sidebar Tall" />
             </aside>
         </section>
 
@@ -292,6 +289,10 @@
             @endif
         @endforeach
 
+        <div class="py-4">
+            <x-ad-slot :ad="$portalAds['home_between_categories'] ?? null" size="leaderboard" hint="970×120 Category Break Banner" />
+        </div>
+
         <!-- 5. Dual 2-Column Block (Like News5 Gadgets & Science Split) -->
         @php $dualCategories = $categorySections->skip(3)->take(2); @endphp
         @if($dualCategories->isNotEmpty())
@@ -329,6 +330,10 @@
                 @endforeach
             </section>
         @endif
+    </div>
+
+    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <x-ad-slot :ad="$homeMidAd ?? $portalAds['home_mid_banner'] ?? null" size="leaderboard" hint="970×120 Mid-Feed Banner" />
     </div>
 
     <!-- 6. Full-Bleed Dark #191919 "Watch Now" Video Section (Plays on News Detail Page!) -->
@@ -400,6 +405,10 @@
                 </div>
             </section>
         @endif
+
+        <div class="pt-4 pb-2">
+            <x-ad-slot :ad="$portalAds['home_before_latest'] ?? null" size="leaderboard" hint="970×120 Before Latest News" />
+        </div>
 
         <!-- 8. Latest News 4-Column Editorial Grid (News5 Demo-Seven Style) -->
         <section class="py-10">

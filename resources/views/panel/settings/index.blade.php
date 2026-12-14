@@ -8,11 +8,42 @@
         @method('PUT')
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Branding, Logo & Favicon -->
+            <!-- Branding, Color Palette, Logo & Favicon -->
             <div class="lg:col-span-6 bg-white border hairline-border p-6 shadow-xs space-y-4">
                 <div class="flex items-center gap-2 pb-3 border-b hairline-border">
                     <span class="w-2 h-2 bg-[#ce0f2e]"></span>
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-[#121212]">Brand Identity, Logo &amp; Favicon</h2>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-[#121212]">Brand Identity, Color Palette, Logo &amp; Favicon</h2>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#666666] mb-2">Website Color Palette</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-3 border cursor-pointer transition {{ ($settings['theme_palette'] ?? 'classic_crimson') === 'classic_crimson' ? 'border-[#ce0f2e] bg-rose-50/40' : 'hairline-border bg-[#f7f7f7]' }}">
+                            <input type="radio" name="theme_palette" value="classic_crimson" @checked(($settings['theme_palette'] ?? 'classic_crimson') === 'classic_crimson') class="accent-[#ce0f2e]">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-[#121212]">Classic Editorial Crimson</p>
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <span class="w-4 h-4 bg-[#ce0f2e] border border-black/10" title="#CE0F2E"></span>
+                                    <span class="w-4 h-4 bg-[#121212] border border-black/10" title="#121212"></span>
+                                    <span class="w-4 h-4 bg-[#f59e0b] border border-black/10" title="#F59E0B"></span>
+                                    <span class="text-[10px] text-[#666666] ml-1">Default</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border cursor-pointer transition {{ ($settings['theme_palette'] ?? '') === 'bharat_gold' ? 'border-[#d4af37] bg-amber-50/50' : 'hairline-border bg-[#f7f7f7]' }}">
+                            <input type="radio" name="theme_palette" value="bharat_gold" @checked(($settings['theme_palette'] ?? '') === 'bharat_gold') class="accent-[#b47b08]">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-[#121212]">Bharat Live Gold &amp; Black</p>
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <span class="w-4 h-4 bg-[#d4af37] border border-black/10" title="Logo Gold #D4AF37"></span>
+                                    <span class="w-4 h-4 bg-[#111111] border border-black/10" title="Jet Black #111111"></span>
+                                    <span class="w-4 h-4 bg-[#ce0f2e] border border-black/10" title="Mic Red #CE0F2E"></span>
+                                    <span class="w-4 h-4 bg-[#138808] border border-black/10" title="Tricolor Green"></span>
+                                    <span class="text-[10px] text-[#666666] ml-1">Logo Theme</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -146,6 +177,13 @@
                                class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
                     </div>
                 </div>
+
+                <div class="pt-2 border-t hairline-border">
+                    <label class="flex items-center gap-2.5 text-xs font-semibold text-[#121212] cursor-pointer">
+                        <input type="checkbox" name="show_ad_placeholders" value="1" @checked(($settings['show_ad_placeholders'] ?? '1') === '1') class="accent-[#ce0f2e]">
+                        <span>Show "Ad Space Available" placeholder boxes in empty ad slots (links to Advertise With Us)</span>
+                    </label>
+                </div>
             </div>
         </div>
 
@@ -166,12 +204,20 @@
                     <input type="url" name="social_twitter" value="{{ old('social_twitter', $settings['social_twitter']) }}" class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#666666] mb-1">Instagram URL</label>
+                    <label class="block text-xs font-bold text-[#666666] mb-1">Instagram URL (Primary)</label>
                     <input type="url" name="social_instagram" value="{{ old('social_instagram', $settings['social_instagram']) }}" class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#666666] mb-1">YouTube URL</label>
+                    <label class="block text-xs font-bold text-[#666666] mb-1">Instagram URL (#2 — Optional)</label>
+                    <input type="url" name="social_instagram_2" value="{{ old('social_instagram_2', $settings['social_instagram_2'] ?? '') }}" placeholder="https://instagram.com/..." class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#666666] mb-1">YouTube URL (Primary)</label>
                     <input type="url" name="social_youtube" value="{{ old('social_youtube', $settings['social_youtube']) }}" class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#666666] mb-1">YouTube URL (#2 — e.g. Panchnama)</label>
+                    <input type="url" name="social_youtube_2" value="{{ old('social_youtube_2', $settings['social_youtube_2'] ?? '') }}" placeholder="https://youtube.com/@..." class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#666666] mb-1">WhatsApp Channel URL</label>

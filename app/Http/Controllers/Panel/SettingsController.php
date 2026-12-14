@@ -29,6 +29,7 @@ class SettingsController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $data = $request->validate([
+            'theme_palette' => ['nullable', 'in:classic_crimson,bharat_gold'],
             'brand_name_primary' => ['required', 'string', 'max:40'],
             'brand_name_accent' => ['nullable', 'string', 'max:40'],
             'brand_tagline' => ['nullable', 'string', 'max:80'],
@@ -40,16 +41,21 @@ class SettingsController extends Controller
             'office_address' => ['nullable', 'string', 'max:200'],
             'live_tv_url' => ['nullable', 'url', 'max:500'],
             'weather_city' => ['required', 'string', 'max:40'],
+            'show_ad_placeholders' => ['nullable', 'boolean'],
             'social_facebook' => ['nullable', 'url', 'max:255'],
             'social_twitter' => ['nullable', 'url', 'max:255'],
             'social_instagram' => ['nullable', 'url', 'max:255'],
+            'social_instagram_2' => ['nullable', 'url', 'max:255'],
             'social_youtube' => ['nullable', 'url', 'max:255'],
+            'social_youtube_2' => ['nullable', 'url', 'max:255'],
             'social_whatsapp' => ['nullable', 'url', 'max:255'],
             'social_telegram' => ['nullable', 'url', 'max:255'],
             'site_logo' => ['nullable', 'image', 'max:2048'],
             'site_favicon' => ['nullable', 'file', 'mimes:ico,png,svg,webp', 'max:1024'],
             'remove_logo' => ['nullable', 'boolean'],
         ]);
+
+        $data['show_ad_placeholders'] = $request->boolean('show_ad_placeholders') ? '1' : '0';
 
         $this->siteSettingsService->update(
             $data,

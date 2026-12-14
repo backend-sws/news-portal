@@ -96,6 +96,8 @@
                     </button>
                 </div>
 
+                <x-ad-slot :ad="$portalAds['article_top_banner'] ?? null" size="compact" hint="728×90 Above Story Banner" class="my-6" />
+
                 <!-- Inline Video Player (Plays directly on News Detail Page!) -->
                 @if($article->embed_video_url)
                     <div id="video-player" class="my-6 bg-[#121212] border border-white/10">
@@ -170,6 +172,8 @@
                     {!! $article->content !!}
                 </div>
 
+                <x-ad-slot :ad="$articleInlineAd ?? null" size="compact" hint="728×90 In-Article Ad" class="mt-8" />
+
                 <!-- Reader Reactions (1 reaction per user per article) -->
                 @php $userReaction = session("reacted_article_{$article->id}"); @endphp
                 <div class="mt-8 p-5 border hairline-border bg-[#f7f7f7] dark:bg-[#191919] flex flex-wrap items-center justify-between gap-4">
@@ -234,6 +238,8 @@
                         @endforeach
                     </div>
                 </div>
+
+                <x-ad-slot :ad="$portalAds['article_below_comments'] ?? null" size="compact" hint="728×90 Below Comments Banner" class="mt-10" />
             </article>
 
             <!-- Right Sidebar -->
@@ -283,6 +289,9 @@
                         @endforeach
                     </div>
                 </div>
+
+                <x-ad-slot :ad="$portalAds['sidebar_top'] ?? $sidebarAd ?? null" size="sidebar" hint="300×250 Sidebar Top" />
+                <x-ad-slot :ad="$portalAds['sidebar_bottom'] ?? null" size="tall_sidebar" hint="300×360 Sidebar Tall" />
             </aside>
         </div>
     </div>
