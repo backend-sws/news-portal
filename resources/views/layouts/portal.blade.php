@@ -126,20 +126,20 @@
         </div>
 
         <nav class="bg-[#ce0f2e] text-[#fae7ea]">
-            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-4">
+            <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-1 overflow-x-auto no-scrollbar h-full">
                     <a href="{{ route('home') }}"
-                       class="px-3.5 h-full inline-flex items-center text-[13px] font-bold whitespace-nowrap transition {{ request()->routeIs('home') ? 'bg-black/20 text-white' : 'hover:bg-black/10 hover:text-white' }}">
+                       class="px-4 h-full inline-flex items-center text-sm font-bold whitespace-nowrap transition {{ request()->routeIs('home') ? 'bg-black/20 text-white' : 'hover:bg-black/10 hover:text-white' }}">
                         होम
                     </a>
                     @foreach($navCategories ?? [] as $navCat)
                         <a href="{{ route('portal.category', $navCat->slug) }}"
-                           class="px-3.5 h-full inline-flex items-center text-[13px] font-semibold whitespace-nowrap transition {{ request()->is('category/'.$navCat->slug) ? 'bg-black/20 text-white' : 'hover:bg-black/10 hover:text-white' }}">
+                           class="px-4 h-full inline-flex items-center text-sm font-semibold whitespace-nowrap transition {{ request()->is('category/'.$navCat->slug) ? 'bg-black/20 text-white' : 'hover:bg-black/10 hover:text-white' }}">
                             {{ $navCat->name }}
                         </a>
                     @endforeach
                 </div>
-                <a href="{{ route('portal.search') }}" class="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-white/90 hover:text-white whitespace-nowrap">
+                <a href="{{ route('portal.search') }}" class="hidden xl:inline-flex items-center gap-1 text-xs font-bold text-white/95 hover:text-white whitespace-nowrap">
                     सभी ज़िले →
                 </a>
             </div>
