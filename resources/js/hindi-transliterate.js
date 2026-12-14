@@ -275,7 +275,12 @@ export function initHindiTransliteration() {
                 const info = extractWordBeforeCaret();
                 if (info && !shouldSkipWord(info.word)) {
                     const hindi = getBestHindiSync(info.word);
-                    replaceRange(info.start, info.end, hindi);
+                    if (e.key !== 'Enter') {
+                        e.preventDefault();
+                        replaceRange(info.start, info.end, hindi + e.key);
+                    } else {
+                        replaceRange(info.start, info.end, hindi);
+                    }
                     bar?.classList.add('hidden');
                 }
             }
@@ -284,17 +289,24 @@ export function initHindiTransliteration() {
 
     // Attach cleanly to CKEditor 5 instance
     window.attachCkEditorHindiTyping = (editor) => {
+        if (!editor || editor.__hindiAttached) return;
+        editor.__hindiAttached = true;
+
         const getWordBeforeCaret = () => {
             const selection = editor.model.document.selection;
             const pos = selection.getFirstPosition();
-            if (!pos || !pos.textNode) return null;
-            const textNode = pos.textNode;
-            const offsetInNode = pos.offset - textNode.startOffset;
-            const before = textNode.data.slice(0, offsetInNode);
+            if (!pos) return null;
+
+            const candidate = pos.textNode || pos.nodeBefore;
+            if (!candidate || typeof candidate.data !== 'string') return null;
+
+            const offsetInNode = pos.offset - candidate.startOffset;
+            const before = candidate.data.slice(0, Math.max(0, offsetInNode));
             const match = before.match(/([A-Za-z]+)$/);
             if (!match) return null;
-            const start = editor.model.createPositionAt(textNode.parent, pos.offset - match[1].length);
-            const end = editor.model.createPositionAt(textNode.parent, pos.offset);
+
+            const start = editor.model.createPositionAt(pos.parent, pos.offset - match[1].length);
+            const end = editor.model.createPositionAt(pos.parent, pos.offset);
             return { word: match[1], start, end };
         };
 
@@ -302,7 +314,8 @@ export function initHindiTransliteration() {
             editor.model.change((writer) => {
                 const range = writer.createRange(start, end);
                 writer.remove(range);
-                writer.insertText(replacement, start);
+                const insertedPos = writer.insertText(replacement, start);
+                writer.setSelection(insertedPos);
             });
         };
 
@@ -324,17 +337,30 @@ export function initHindiTransliteration() {
 
         editor.editing.view.document.on('keydown', (evt, data) => {
             if (!enabled) return;
-            const isDelimiter = data.keyCode === 32 || data.keyCode === 13;
-            if (!isDelimiter) return;
+            const domKey = data.domEvent?.key || '';
+            const isSpace = data.keyCode === 32 || domKey === ' ';
+            const isEnter = data.keyCode === 13 || domKey === 'Enter';
+            const isPunct = [',', '.', '?', '!'].includes(domKey);
+            if (!isSpace && !isEnter && !isPunct) return;
 
             const info = getWordBeforeCaret();
             if (info && !shouldSkipWord(info.word)) {
                 const hindi = getBestHindiSync(info.word);
-                replaceCkWord(info.start, info.end, hindi);
+                if (isSpace || isPunct) {
+                    data.preventDefault();
+                    evt.stop();
+                    replaceCkWord(info.start, info.end, hindi + (isSpace ? ' ' : domKey));
+                } else {
+                    replaceCkWord(info.start, info.end, hindi);
+                }
                 bar?.classList.add('hidden');
             }
-        }, { priority: 'high' });
+        }, { priority: 'highest' });
     };
+
+    if (window.__ckEditorInstance) {
+        window.attachCkEditorHindiTyping(window.__ckEditorInstance);
+    }
 
     updateToggleUI();
 }

@@ -285,6 +285,7 @@
         extraPlugins: [LaravelUploadAdapterPlugin],
         toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|', 'uploadImage', 'insertTable', '|', 'undo', 'redo']
     }).then(editor => {
+        window.__ckEditorInstance = editor;
         if (window.attachCkEditorHindiTyping) {
             window.attachCkEditorHindiTyping(editor);
         }
