@@ -35,28 +35,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Quick Demo Credentials Helper -->
-                <div class="mt-10 pt-6 border-t border-white/15 text-xs">
-                    <p class="font-bold uppercase tracking-wider text-white/50 mb-3">Quick Demo Accounts (Pass: <code class="text-amber-300">password</code>)</p>
-                    <div class="grid grid-cols-1 gap-2">
-                        <button type="button" onclick="fillLogin('admin@bharatlive.test')"
-                                class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Admin:</strong> admin@bharatlive.test</span>
-                            <span class="text-amber-400 font-semibold">Fill →</span>
-                        </button>
-                        <button type="button" onclick="fillLogin('editor@bharatlive.test')"
-                                class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Editor:</strong> editor@bharatlive.test</span>
-                            <span class="text-amber-400 font-semibold">Fill →</span>
-                        </button>
-                        <button type="button" onclick="fillLogin('author@bharatlive.test')"
-                                class="text-left px-3 py-2 border border-white/15 bg-white/5 hover:border-[#ce0f2e] transition cursor-pointer flex items-center justify-between">
-                            <span><strong>Author:</strong> author@bharatlive.test</span>
-                            <span class="text-amber-400 font-semibold">Fill →</span>
-                        </button>
-                    </div>
-                </div>
             </div>
 
             <!-- Right Login Form -->
@@ -127,11 +105,6 @@
     </div>
 
     <script>
-        function fillLogin(email) {
-            document.getElementById('login-email').value = email;
-            document.getElementById('login-password').value = 'password';
-        }
-
         function togglePasswordVisibility(inputId, btn) {
             const input = document.getElementById(inputId);
             if (input.type === 'password') {

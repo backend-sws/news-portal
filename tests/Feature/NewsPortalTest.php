@@ -89,7 +89,13 @@ class NewsPortalTest extends TestCase
             ->assertOk()
             ->assertSee('पड़ताल');
 
-        $this->get('/login')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('LIVE TV')->assertSee('Sign In to Your Account');
+        $this->get('/login')->assertOk()
+            ->assertSee('BHARAT')
+            ->assertSee('LIVE')
+            ->assertSee('LIVE TV')
+            ->assertSee('Sign In to Your Account')
+            ->assertDontSee('Quick Demo Accounts')
+            ->assertDontSee('admin@bharatlive.test');
         $this->get('/apply-author')->assertOk()->assertSee('BHARAT')->assertSee('LIVE')->assertSee('Apply as Author / Reporter');
 
         $article = Article::query()->published()->whereNotNull('video_url')->firstOrFail();
