@@ -60,11 +60,16 @@ class UserController extends Controller
             'bio' => ['nullable', 'string', 'max:500'],
             'role' => ['nullable', Rule::in(array_column(UserRole::cases(), 'value'))],
             'avatar' => ['nullable', 'image', 'max:5120'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
 
         $this->userManagementService->updateUser($user, $data, $request->file('avatar'));
 
-        return back()->with('success', "Profile details updated for {$user->name}.");
+        $message = ! empty($data['password'])
+            ? "Profile and password updated for {$user->name}."
+            : "Profile details updated for {$user->name}.";
+
+        return back()->with('success', $message);
     }
 
     public function approveApplication(User $user): RedirectResponse

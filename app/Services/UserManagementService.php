@@ -135,7 +135,7 @@ class UserManagementService
             $avatarPath = MediaStorageService::store($avatar, 'avatars');
         }
 
-        $user->update([
+        $payload = [
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
@@ -145,7 +145,13 @@ class UserManagementService
             'bio' => $data['bio'] ?? null,
             'role' => isset($data['role']) ? UserRole::from($data['role']) : $user->role,
             'avatar' => $avatarPath,
-        ]);
+        ];
+
+        if (! empty($data['password'])) {
+            $payload['password'] = $data['password'];
+        }
+
+        $user->update($payload);
 
         return $user->fresh();
     }

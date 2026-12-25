@@ -230,7 +230,7 @@
 
     <!-- User Edit Modal -->
     <div id="staff-edit-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-        <div class="bg-white border hairline-border max-w-lg w-full shadow-2xl">
+        <div class="bg-white border hairline-border max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="px-5 py-4 bg-[#121212] text-white flex items-center justify-between">
                 <h3 class="font-editorial text-lg font-bold">Edit User Profile</h3>
                 <button type="button" onclick="document.getElementById('staff-edit-modal').classList.add('hidden')" class="text-lg font-bold cursor-pointer">✕</button>
@@ -293,6 +293,21 @@
                     <label class="block text-xs font-bold text-[#666666] mb-1">Bio</label>
                     <textarea name="bio" id="se-bio" rows="3" class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm"></textarea>
                 </div>
+                <div class="pt-3 border-t hairline-border space-y-2.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#ce0f2e]">Reset Password (Optional)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="se-password" class="block text-xs font-bold text-[#666666] mb-1">New Password</label>
+                            <input type="password" name="password" id="se-password" minlength="8" autocomplete="new-password" placeholder="Min 8 chars (leave blank to keep)"
+                                   class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="se-password-confirm" class="block text-xs font-bold text-[#666666] mb-1">Confirm Password</label>
+                            <input type="password" name="password_confirmation" id="se-password-confirm" minlength="8" autocomplete="new-password" placeholder="Re-enter new password"
+                                   class="w-full border hairline-border bg-[#f7f7f7] px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="document.getElementById('staff-edit-modal').classList.add('hidden')" class="px-4 py-2 border hairline-border text-xs font-bold cursor-pointer">Cancel</button>
                     <button type="submit" class="px-5 py-2 bg-[#ce0f2e] text-white text-xs font-bold uppercase cursor-pointer">Save Changes</button>
@@ -333,6 +348,8 @@
             document.getElementById('se-district').value = data.district;
             document.getElementById('se-designation').value = data.designation;
             document.getElementById('se-bio').value = data.bio;
+            document.getElementById('se-password').value = '';
+            document.getElementById('se-password-confirm').value = '';
             document.getElementById('staff-edit-modal').classList.remove('hidden');
         }
     </script>

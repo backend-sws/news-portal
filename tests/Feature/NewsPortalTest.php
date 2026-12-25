@@ -410,8 +410,11 @@ class NewsPortalTest extends TestCase
             'name' => $author->name,
             'email' => $author->email,
             'avatar' => $adminAvatar,
+            'password' => 'AuthorReset123',
+            'password_confirmation' => 'AuthorReset123',
         ])->assertRedirect()->assertSessionHas('success');
         $author->refresh();
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('AuthorReset123', $author->password));
         \Illuminate\Support\Facades\Storage::disk('public')->assertExists($author->avatar);
         $this->get('/storage/'.$author->avatar)->assertOk();
 
