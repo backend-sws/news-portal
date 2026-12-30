@@ -150,7 +150,7 @@ class ArticleController extends Controller
             abort(403, 'You can only edit your own articles.');
         }
 
-        $data = $this->validateArticle($request);
+        $data = $this->validateArticle($request, $article);
 
         $updated = $this->articleService->updateArticle(
             $article,
@@ -227,11 +227,12 @@ class ArticleController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function validateArticle(Request $request): array
+    private function validateArticle(Request $request, ?Article $article = null): array
     {
         return $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'title' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'content' => ['required', 'string'],
             'featured_image' => ['nullable', 'image', 'max:4096'],

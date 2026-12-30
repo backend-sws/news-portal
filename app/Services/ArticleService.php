@@ -41,12 +41,19 @@ class ArticleService
             $audioPath = $audio !== null ? MediaStorageService::store($audio, 'articles/audio') : ($data['audio_url'] ?? null);
 
             $cleanContent = $this->sanitizeHtml((string) $data['content']);
+            $customSlug = trim((string) ($data['slug'] ?? ''));
+
+            $articleModel = new Article();
+            $resolvedSlug = $customSlug !== ''
+                ? $articleModel->generateUniqueSlug($customSlug)
+                : null;
 
             $article = Article::query()->create([
                 'user_id' => $author->id,
                 'category_id' => $data['category_id'],
                 'approved_by' => $status === ArticleStatus::Published ? $author->id : null,
                 'title' => $data['title'],
+                'slug' => $resolvedSlug,
                 'excerpt' => $data['excerpt'] ?? Str::limit(strip_tags($cleanContent), 180),
                 'content' => $cleanContent,
                 'featured_image' => $imagePath,
@@ -102,10 +109,15 @@ class ArticleService
             }
 
             $cleanContent = $this->sanitizeHtml((string) $data['content']);
+            $customSlug = trim((string) ($data['slug'] ?? ''));
+            $resolvedSlug = $customSlug !== ''
+                ? ($customSlug === $article->slug ? $article->slug : $article->generateUniqueSlug($customSlug))
+                : $article->slug;
 
             $payload = [
                 'category_id' => $data['category_id'],
                 'title' => $data['title'],
+                'slug' => $resolvedSlug,
                 'excerpt' => $data['excerpt'] ?? Str::limit(strip_tags($cleanContent), 180),
                 'content' => $cleanContent,
                 'featured_image' => $imagePath,

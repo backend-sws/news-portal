@@ -248,16 +248,18 @@ class NewsPortalTest extends TestCase
         $this->actingAs($author)->get(route('panel.users.index'))->assertForbidden();
         $this->actingAs($author)->get(route('panel.articles.review-queue'))->assertForbidden();
 
-        // Author submits story -> PendingReview
+        // Author submits story with custom URL slug -> PendingReview
         $this->actingAs($author)->post(route('panel.articles.store'), [
             'category_id' => $category->id,
             'title' => 'Author Story Pending Admin Approval',
+            'slug' => 'Muzaffarpur Ground Report Custom',
             'content' => '<p>Detailed ground report from <strong>Muzaffarpur</strong>.</p>',
             'action' => 'publish',
         ])->assertRedirect(route('panel.articles.index'));
 
         $article = Article::query()->where('title', 'Author Story Pending Admin Approval')->firstOrFail();
         $this->assertSame(ArticleStatus::PendingReview, $article->status);
+        $this->assertSame('muzaffarpur-ground-report-custom', $article->slug);
 
         // Admin can preview pending article directly before publishing
         $this->actingAs($admin)->get(route('panel.articles.preview', $article))
@@ -279,6 +281,18 @@ class NewsPortalTest extends TestCase
         $article->refresh();
         $this->assertSame(ArticleStatus::Published, $article->status);
         $this->assertNull($article->rejection_reason);
+        $this->get(route('portal.article', 'muzaffarpur-ground-report-custom'))->assertOk()->assertSee($article->title);
+
+        // Admin updates article custom slug
+        $this->actingAs($admin)->put(route('panel.articles.update', $article), [
+            'category_id' => $category->id,
+            'title' => $article->title,
+            'slug' => 'muzaffarpur-updated-url',
+            'content' => $article->content,
+            'action' => 'publish',
+        ])->assertRedirect(route('panel.articles.index'));
+        $this->assertSame('muzaffarpur-updated-url', $article->fresh()->slug);
+        $this->get(route('portal.article', 'muzaffarpur-updated-url'))->assertOk();
 
         // Admin toggles category header & sidebar placement
         $initialSidebar = $category->show_in_sidebar;

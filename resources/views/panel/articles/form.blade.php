@@ -47,10 +47,35 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">Headline (शीर्षक) *</label>
-                <input type="text" name="title" value="{{ old('title', $article->title) }}" required
+                <input type="text" name="title" id="article-title-input" value="{{ old('title', $article->title) }}" required
                        data-hindi-translit
                        placeholder="प्रमुख और स्पष्ट समाचार शीर्षक लिखें..."
                        class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base font-semibold focus:border-[#C8102E] focus:outline-none">
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-1">
+                    <label for="article-slug-input" class="block text-sm font-bold text-slate-700">
+                        Custom URL Slug (खुद का URL लिखें — Optional)
+                    </label>
+                    <button type="button" onclick="formatArticleSlug()"
+                            class="text-[11px] font-bold text-[#ce0f2e] hover:underline cursor-pointer">
+                        Format URL Slug
+                    </button>
+                </div>
+                <div class="flex items-stretch rounded-lg border border-slate-300 overflow-hidden focus-within:border-[#C8102E]">
+                    <span class="bg-slate-100 border-r border-slate-300 px-3 py-2 text-xs font-semibold text-slate-500 flex items-center shrink-0">
+                        {{ rtrim(url('/news'), '/') }}/
+                    </span>
+                    <input type="text" name="slug" id="article-slug-input" value="{{ old('slug', $article->slug) }}"
+                           placeholder="patna-metro-tunnel-update (khali chhorne par auto banega)"
+                           onblur="formatArticleSlug()"
+                           class="w-full px-3 py-2 text-sm font-mono text-slate-800 bg-white focus:outline-none">
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    English me chhota aur clean URL likhein (jaise: <code>patna-metro-update</code>). Khali chhorne par headline se automatic banega.
+                </p>
+                @error('slug') <p class="text-xs text-[#ce0f2e] font-semibold mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -290,5 +315,19 @@
             window.attachCkEditorHindiTyping(editor);
         }
     }).catch(error => console.error(error));
+
+    function formatArticleSlug() {
+        const slugInput = document.getElementById('article-slug-input');
+        if (!slugInput) return;
+        const cleaned = slugInput.value
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .replace(/[\s_-]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        if (slugInput.value.trim() !== '') {
+            slugInput.value = cleaned;
+        }
+    }
 </script>
 @endpush
