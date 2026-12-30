@@ -80,7 +80,7 @@
 
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">Short Summary / Excerpt (संक्षिप्त विवरण)</label>
-                <textarea name="excerpt" rows="2" placeholder="2-3 पंक्तियों में खबर का सारांश..."
+                <textarea name="excerpt" id="article-excerpt-input" rows="2" placeholder="2-3 पंक्तियों में खबर का सारांश..."
                           data-hindi-translit
                           class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#C8102E] focus:outline-none">{{ old('excerpt', $article->excerpt) }}</textarea>
             </div>
@@ -93,7 +93,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1">SEO Meta Title</label>
-                    <input type="text" name="meta_title" value="{{ old('meta_title', $article->meta_title) }}"
+                    <input type="text" name="meta_title" id="meta-title-input" value="{{ old('meta_title', $article->meta_title) }}"
                            placeholder="Search engine title..."
                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                 </div>
@@ -114,6 +114,55 @@
                           placeholder="Google सर्च में दिखने वाला संक्षिप्त विवरण (150-160 अक्षर आदर्श)..."
                           oninput="document.getElementById('meta-desc-count').textContent = this.value.length + ' / 160 chars'"
                           class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#C8102E] focus:outline-none">{{ old('meta_description', $article->meta_description) }}</textarea>
+            </div>
+
+            <!-- WhatsApp & Social Share Message + Live Preview -->
+            <div class="pt-4 border-t border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <label for="share-message-input" class="block text-sm font-bold text-slate-700">
+                            WhatsApp / Social Share Message (Optional)
+                        </label>
+                        <p class="text-[11px] text-slate-500">WhatsApp, X aur Telegram par share karte waqt ye message URL ke sath jayega.</p>
+                    </div>
+                    <button type="button" onclick="fillShareFromTitle()"
+                            class="px-2.5 py-1 border border-emerald-300 bg-emerald-50 text-emerald-800 text-[11px] font-bold hover:bg-emerald-100 cursor-pointer">
+                        Use Headline
+                    </button>
+                </div>
+
+                <textarea name="share_message" id="share-message-input" rows="2" maxlength="500"
+                          data-hindi-translit
+                          placeholder="e.g. 🚨 बड़ी खबर: पटना मेट्रो प्रोजेक्ट में बड़ा अपडेट — पढ़ें पूरी रिपोर्ट..."
+                          class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#ce0f2e] focus:outline-none">{{ old('share_message', $article->share_message) }}</textarea>
+                @error('share_message') <p class="text-xs text-[#ce0f2e] font-semibold">{{ $message }}</p> @enderror
+
+                <!-- Live WhatsApp Share Bubble Preview -->
+                <div class="bg-[#efeae2] border border-slate-300 rounded-lg p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-800">
+                            💬 Live WhatsApp Share Preview
+                        </span>
+                        <span class="text-[10px] text-slate-500">Auto-updates as you type</span>
+                    </div>
+                    <div class="bg-[#d9fdd3] rounded-lg p-2.5 max-w-md shadow-xs border border-emerald-200/70">
+                        <div class="bg-black/5 rounded-md overflow-hidden mb-2 border border-black/10 flex gap-2.5 items-center p-2">
+                            <img id="wa-preview-img" src="{{ $article->exists && ! empty($article->featured_image) ? $article->image_url : '' }}"
+                                 alt="Preview" class="{{ $article->exists && ! empty($article->featured_image) ? '' : 'hidden' }} w-14 h-14 object-cover rounded shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <p id="wa-preview-og-title" class="text-xs font-bold text-[#111b21] line-clamp-1">
+                                    {{ $article->meta_title ?: ($article->title ?: 'आपकी खबर का शीर्षक यहाँ दिखेगा...') }}
+                                </p>
+                                <p id="wa-preview-og-desc" class="text-[11px] text-[#667781] line-clamp-2 mt-0.5">
+                                    {{ $article->meta_description ?: ($article->excerpt ?: 'खबर का संक्षिप्त विवरण (Meta Description / Excerpt) यहाँ दिखेगा...') }}
+                                </p>
+                                <p id="wa-preview-domain" class="text-[10px] text-[#667781] truncate mt-0.5">{{ parse_url(url('/'), PHP_URL_HOST) ?: 'bharatlive' }}</p>
+                            </div>
+                        </div>
+                        <p id="wa-preview-text" class="text-xs text-[#111b21] whitespace-pre-line leading-relaxed break-words"></p>
+                        <p id="wa-preview-url" class="text-[11px] text-[#027eb5] underline break-all mt-1"></p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -328,6 +377,55 @@
         if (slugInput.value.trim() !== '') {
             slugInput.value = cleaned;
         }
+        updateSharePreview();
     }
+
+    function fillShareFromTitle() {
+        const titleEl = document.getElementById('article-title-input');
+        const shareEl = document.getElementById('share-message-input');
+        if (titleEl && shareEl) {
+            shareEl.value = titleEl.value.trim();
+            updateSharePreview();
+        }
+    }
+
+    function updateSharePreview() {
+        const title = document.getElementById('article-title-input')?.value.trim() || '';
+        const slug = document.getElementById('article-slug-input')?.value.trim() || '';
+        const excerpt = document.getElementById('article-excerpt-input')?.value.trim() || '';
+        const metaTitle = document.getElementById('meta-title-input')?.value.trim() || '';
+        const metaDesc = document.getElementById('meta-desc-input')?.value.trim() || '';
+        const shareMsg = document.getElementById('share-message-input')?.value.trim() || '';
+        const thumbSrc = document.getElementById('article-thumb-preview')?.getAttribute('src') || '';
+
+        const ogTitleEl = document.getElementById('wa-preview-og-title');
+        const ogDescEl = document.getElementById('wa-preview-og-desc');
+        const textEl = document.getElementById('wa-preview-text');
+        const urlEl = document.getElementById('wa-preview-url');
+        const imgEl = document.getElementById('wa-preview-img');
+
+        if (ogTitleEl) ogTitleEl.textContent = metaTitle || title || 'आपकी खबर का शीर्षक यहाँ दिखेगा...';
+        if (ogDescEl) ogDescEl.textContent = metaDesc || excerpt || 'खबर का संक्षिप्त विवरण यहाँ दिखेगा...';
+        if (textEl) textEl.textContent = shareMsg || title || 'आपका WhatsApp शेयर मैसेज यहाँ दिखेगा...';
+        if (urlEl) urlEl.textContent = '{{ rtrim(url('/news'), '/') }}/' + (slug || 'your-news-slug');
+
+        if (imgEl) {
+            if (thumbSrc) {
+                imgEl.src = thumbSrc;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+        }
+    }
+
+    (function initSharePreviewListeners() {
+        ['article-title-input', 'article-slug-input', 'article-excerpt-input', 'meta-title-input', 'meta-desc-input', 'share-message-input', 'article-thumb-url-input'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('input', updateSharePreview);
+            document.getElementById(id)?.addEventListener('change', updateSharePreview);
+        });
+        document.getElementById('article-thumb-input')?.addEventListener('change', () => setTimeout(updateSharePreview, 50));
+        updateSharePreview();
+    })();
 </script>
 @endpush

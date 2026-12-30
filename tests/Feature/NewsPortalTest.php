@@ -248,11 +248,12 @@ class NewsPortalTest extends TestCase
         $this->actingAs($author)->get(route('panel.users.index'))->assertForbidden();
         $this->actingAs($author)->get(route('panel.articles.review-queue'))->assertForbidden();
 
-        // Author submits story with custom URL slug -> PendingReview
+        // Author submits story with custom URL slug & WhatsApp share message -> PendingReview
         $this->actingAs($author)->post(route('panel.articles.store'), [
             'category_id' => $category->id,
             'title' => 'Author Story Pending Admin Approval',
             'slug' => 'Muzaffarpur Ground Report Custom',
+            'share_message' => 'Muzaffarpur Exclusive: Breaking Update!',
             'content' => '<p>Detailed ground report from <strong>Muzaffarpur</strong>.</p>',
             'action' => 'publish',
         ])->assertRedirect(route('panel.articles.index'));
@@ -260,6 +261,7 @@ class NewsPortalTest extends TestCase
         $article = Article::query()->where('title', 'Author Story Pending Admin Approval')->firstOrFail();
         $this->assertSame(ArticleStatus::PendingReview, $article->status);
         $this->assertSame('muzaffarpur-ground-report-custom', $article->slug);
+        $this->assertSame('Muzaffarpur Exclusive: Breaking Update!', $article->share_message);
 
         // Admin can preview pending article directly before publishing
         $this->actingAs($admin)->get(route('panel.articles.preview', $article))
@@ -283,16 +285,19 @@ class NewsPortalTest extends TestCase
         $this->assertNull($article->rejection_reason);
         $this->get(route('portal.article', 'muzaffarpur-ground-report-custom'))->assertOk()->assertSee($article->title);
 
-        // Admin updates article custom slug
+        // Admin updates article custom slug and share message
         $this->actingAs($admin)->put(route('panel.articles.update', $article), [
             'category_id' => $category->id,
             'title' => $article->title,
             'slug' => 'muzaffarpur-updated-url',
+            'share_message' => 'Updated WhatsApp Share Text',
             'content' => $article->content,
             'action' => 'publish',
         ])->assertRedirect(route('panel.articles.index'));
         $this->assertSame('muzaffarpur-updated-url', $article->fresh()->slug);
-        $this->get(route('portal.article', 'muzaffarpur-updated-url'))->assertOk();
+        $this->get(route('portal.article', 'muzaffarpur-updated-url'))
+            ->assertOk()
+            ->assertSee('Updated+WhatsApp+Share+Text');
 
         // Admin toggles category header & sidebar placement
         $initialSidebar = $category->show_in_sidebar;

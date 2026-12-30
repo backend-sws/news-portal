@@ -1,4 +1,6 @@
-@props(['url', 'title', 'compact' => true])
+@props(['url', 'title', 'text' => null, 'compact' => true])
+
+@php $shareMessage = trim((string) ($text ?: $title)); @endphp
 
 <div class="relative inline-flex items-center" data-share-container>
     <button type="button"
@@ -15,7 +17,7 @@
 
     <div data-share-menu
          class="hidden absolute right-0 bottom-full mb-1.5 z-40 w-44 bg-white dark:bg-[#191919] border hairline-border shadow-xl py-1.5 text-xs">
-        <a href="https://api.whatsapp.com/send?text={{ urlencode($title.' '.$url) }}" target="_blank" rel="noopener"
+        <a href="https://api.whatsapp.com/send?text={{ urlencode($shareMessage."\n".$url) }}" target="_blank" rel="noopener"
            class="flex items-center gap-2 px-3 py-1.5 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="w-2 h-2 bg-emerald-500"></span> WhatsApp
         </a>
@@ -23,11 +25,11 @@
            class="flex items-center gap-2 px-3 py-1.5 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="w-2 h-2 bg-blue-600"></span> Facebook
         </a>
-        <a href="https://twitter.com/intent/tweet?text={{ urlencode($title) }}&url={{ urlencode($url) }}" target="_blank" rel="noopener"
+        <a href="https://twitter.com/intent/tweet?text={{ urlencode($shareMessage) }}&url={{ urlencode($url) }}" target="_blank" rel="noopener"
            class="flex items-center gap-2 px-3 py-1.5 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="w-2 h-2 bg-slate-900 dark:bg-white"></span> X / Twitter
         </a>
-        <a href="https://t.me/share/url?url={{ urlencode($url) }}&text={{ urlencode($title) }}" target="_blank" rel="noopener"
+        <a href="https://t.me/share/url?url={{ urlencode($url) }}&text={{ urlencode($shareMessage) }}" target="_blank" rel="noopener"
            class="flex items-center gap-2 px-3 py-1.5 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
             <span class="w-2 h-2 bg-sky-500"></span> Telegram
         </a>

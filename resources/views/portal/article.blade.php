@@ -82,13 +82,13 @@
                 <!-- Social Share + Copy Link Bar -->
                 <div class="my-5 flex flex-wrap items-center gap-2 text-xs">
                     <span class="font-bold uppercase tracking-wider text-[#666666] dark:text-slate-400 mr-1">Share:</span>
-                    <a href="https://api.whatsapp.com/send?text={{ urlencode($article->title.' '.url()->current()) }}" target="_blank" rel="noopener"
+                    <a href="https://api.whatsapp.com/send?text={{ urlencode($article->share_text."\n".url()->current()) }}" target="_blank" rel="noopener"
                        class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">WhatsApp</a>
                     <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener"
                        class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Facebook</a>
-                    <a href="https://twitter.com/intent/tweet?text={{ urlencode($article->title) }}&url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener"
+                    <a href="https://twitter.com/intent/tweet?text={{ urlencode($article->share_text) }}&url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener"
                        class="px-3.5 py-2 bg-[#121212] hover:bg-slate-800 text-white font-bold transition border border-white/15">X / Twitter</a>
-                    <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($article->title) }}" target="_blank" rel="noopener"
+                    <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode($article->share_text) }}" target="_blank" rel="noopener"
                        class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold transition">Telegram</a>
                     <button type="button" onclick="copyArticleUrl(this)"
                             class="px-3.5 py-2 border hairline-border hover:border-[#ce0f2e] hover:text-[#ce0f2e] font-bold transition cursor-pointer">

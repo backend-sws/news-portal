@@ -45,6 +45,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'scheduled_at',
     'meta_title',
     'meta_description',
+    'share_message',
 ])]
 class Article extends Model
 {
@@ -135,6 +136,13 @@ class Article extends Model
         }
 
         return $this->views_count * max(1, $this->reading_time);
+    }
+
+    public function getShareTextAttribute(): string
+    {
+        $custom = trim((string) ($this->share_message ?? ''));
+
+        return $custom !== '' ? $custom : (string) $this->title;
     }
 
     public function getAvgReadMinutesAttribute(): string

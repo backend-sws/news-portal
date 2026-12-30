@@ -69,6 +69,7 @@ class ArticleService
                 'published_at' => $status === ArticleStatus::Published ? now() : null,
                 'meta_title' => $data['meta_title'] ?? $data['title'],
                 'meta_description' => $data['meta_description'] ?? ($data['excerpt'] ?? null),
+                'share_message' => $data['share_message'] ?? null,
             ]);
 
             if ($article->is_lead && $status === ArticleStatus::Published) {
@@ -130,6 +131,7 @@ class ArticleService
                 'reading_time' => $this->estimateReadingTime($cleanContent),
                 'meta_title' => $data['meta_title'] ?? $data['title'],
                 'meta_description' => $data['meta_description'] ?? ($data['excerpt'] ?? null),
+                'share_message' => $data['share_message'] ?? null,
             ];
 
             if ($actor->canPublishDirectly()) {
